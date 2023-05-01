@@ -7,7 +7,8 @@
 
 SOURCE_DIR	=	../../asm/src/
 
-SRC	=	asm.c
+SRC	=	asm.c	\
+		op.c
 
 SRC_MAIN	=	../../asm/src/main.c
 

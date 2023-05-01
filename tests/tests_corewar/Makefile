@@ -7,7 +7,8 @@
 
 SOURCE_DIR	=	../../corewar/src/
 
-SRC	=	corewar.c
+SRC	=	corewar.c	\
+		op.c
 
 SRC_MAIN	=	../../corewar/src/main.c
 
