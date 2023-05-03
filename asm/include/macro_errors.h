@@ -9,7 +9,7 @@
     #define MACRO_ERRORS_H_
 
     #define SUCCESS 0
-    #define FAILURE 1
+    #define FAILURE -1
     #define ERROR 84
 
 #endif /* !MACRO_ERRORS_H_ */
