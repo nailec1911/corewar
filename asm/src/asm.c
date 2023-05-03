@@ -10,6 +10,7 @@
 #include "macro_errors.h"
 #include "asm.h"
 #include "init.h"
+#include "write_compiled.h"
 
 static int check_file_type(const char *path)
 {
@@ -47,6 +48,8 @@ int convert_asm(const char *path)
     asm_t compiler = {0};
 
     if (init_compil(&compiler, path) != SUCCESS)
+        return ERROR;
+    if (write_compiled(&compiler) == ERROR)
         return ERROR;
     destroy_struct(&compiler);
     return SUCCESS;

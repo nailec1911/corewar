@@ -14,10 +14,13 @@ SRC	=	asm.c	\
 		init/skip_free_space.c	\
 		init/skip_name.c	\
 		init/get_name_cor.c	\
+		write_compiled/write_compiled.c	\
+		write_compiled/write_header.c	\
 		init/skip_comment.c	\
 		utils/check_word.c	\
 		utils/is_empty_line.c	\
 		utils/peek.c	\
+		utils/swap_endian.c	\
 		utils/print_error.c
 
 SRC_MAIN	=	src/main.c	\

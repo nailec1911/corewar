@@ -15,7 +15,7 @@ static int fill_name(asm_t *compiler)
 
     while (peek(compiler) != '"'
     && peek(compiler) != '\0') {
-        if (i > PROG_NAME_LENGTH)
+        if (i >= PROG_NAME_LENGTH)
             return ERROR;
         compiler->header.prog_name[i] = peek(compiler);
         compiler->cursor += 1;
