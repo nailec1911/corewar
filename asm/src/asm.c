@@ -9,8 +9,7 @@
 #include <stdlib.h>
 #include "macro_errors.h"
 #include "asm.h"
-char *get_file(char *name);
-int skip_header(asm_t *compiler);
+#include "init.h"
 
 static int check_file_type(char *path)
 {

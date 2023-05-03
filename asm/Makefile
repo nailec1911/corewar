@@ -11,7 +11,12 @@ SRC	=	asm.c	\
 		op.c	\
 		init/get_file.c	\
 		init/skip_header.c	\
+		init/skip_free_space.c	\
+		init/skip_name.c	\
+		init/skip_comment.c	\
 		utils/check_word.c	\
+		utils/is_empty_line.c	\
+		utils/peek.c	\
 		utils/print_error.c
 
 SRC_MAIN	=	src/main.c	\

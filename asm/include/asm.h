@@ -8,13 +8,17 @@
 #ifndef ASM_H_
     #define ASM_H_
 
+    #include "op.h"
+
     typedef struct asm_s {
-        int fd_src;
+        header_t header;
         int fd_res;
         char *buf;
         char *name;
         char *full_file_str;
-        int offset_header;
+        int cursor;
     } asm_t;
+
+    char peek(asm_t *compil);
 
 #endif /* !ASM_H_ */
