@@ -27,7 +27,7 @@ int write_compiled(asm_t *compiler)
 {
     if ((compiler->fd_res = get_fd_res(compiler->name_cor)) == FAILURE)
         return ERROR;
-    if (write_header(compiler) == ERROR)
+    if (write_header(compiler->fd_res, &compiler->header) == ERROR)
         return ERROR;
     close(compiler->fd_res);
     return SUCCESS;

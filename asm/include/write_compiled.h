@@ -11,7 +11,7 @@
     #include "asm.h"
 
     int write_compiled(asm_t *compiler);
-    int write_header(asm_t *compiler);
+    int write_header(const int fd, header_t *header);
 
 
 #endif /* !WRITE_COMPILED_H_ */
