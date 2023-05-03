@@ -5,7 +5,11 @@
 ** asm
 */
 
+#include <stddef.h>
+#include <stdlib.h>
 #include "macro_errors.h"
+#include "asm.h"
+char *get_file(char *name);
 
 static int check_file_type(char *path)
 {
@@ -19,7 +23,11 @@ static int check_file_type(char *path)
 
 int convert_asm(char *path)
 {
+    char *str_file = NULL;
     if (check_file_type(path) != SUCCESS)
         return ERROR;
+    if ((str_file = get_file(path)) == NULL)
+        return ERROR;
+    free(str_file);
     return SUCCESS;
 }

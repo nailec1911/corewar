@@ -8,9 +8,11 @@
 SOURCE_DIR	=	src/
 
 SRC	=	asm.c	\
-		op.c
+		op.c	\
+		init/get_file.c	\
+		utils/print_error.c
 
-SRC_MAIN	=	src/main.c
+SRC_MAIN	=	src/main.c	\
 
 OBJ	=	$(addprefix $(SOURCE_DIR), $(SRC:.c=.o)) $(SRC_MAIN:.c=.o)
 
