@@ -16,7 +16,7 @@ int write_header(const int fd, header_t *header)
         return ERROR;
     header->prog_size = swap_endian_int32(header->prog_size);
     header->magic = swap_endian_int32(header->magic);
-    if (write(fd, &(header), sizeof(header_t)) <= 0)
+    if (write(fd, header, sizeof(header_t)) <= 0)
         return ERROR;
     return SUCCESS;
 }
