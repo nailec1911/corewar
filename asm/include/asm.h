@@ -13,6 +13,8 @@
         int fd_res;
         char *buf;
         char *name;
+        char *full_file_str;
+        int offset_header;
     } asm_t;
 
 #endif /* !ASM_H_ */

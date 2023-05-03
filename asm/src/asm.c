@@ -10,6 +10,7 @@
 #include "macro_errors.h"
 #include "asm.h"
 char *get_file(char *name);
+int skip_header(asm_t *compiler);
 
 static int check_file_type(char *path)
 {
@@ -23,11 +24,14 @@ static int check_file_type(char *path)
 
 int convert_asm(char *path)
 {
-    char *str_file = NULL;
+    asm_t compiler = {0};
+
     if (check_file_type(path) != SUCCESS)
         return ERROR;
-    if ((str_file = get_file(path)) == NULL)
+    if ((compiler.full_file_str = get_file(path)) == NULL)
         return ERROR;
-    free(str_file);
+    if (skip_header(&compiler) == ERROR)
+        return ERROR;
+    free(compiler.full_file_str);
     return SUCCESS;
 }

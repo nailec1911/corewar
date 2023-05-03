@@ -10,6 +10,8 @@ SOURCE_DIR	=	src/
 SRC	=	asm.c	\
 		op.c	\
 		init/get_file.c	\
+		init/skip_header.c	\
+		utils/check_word.c	\
 		utils/print_error.c
 
 SRC_MAIN	=	src/main.c	\
