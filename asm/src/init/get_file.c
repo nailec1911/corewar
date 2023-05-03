@@ -11,7 +11,7 @@
 #include "my_utils.h"
 #include "macro_errors.h"
 
-char *get_file(char *name)
+char *get_file(const char *name)
 {
     char *res = NULL;
     int fd = open(name, O_RDONLY);

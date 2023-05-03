@@ -9,10 +9,10 @@
 #include <stdlib.h>
 #include "macro_errors.h"
 #include "asm.h"
-char *get_file(char *name);
-int skip_header(asm_t *compiler);
+#include "init.h"
+#include "write_compiled.h"
 
-static int check_file_type(char *path)
+static int check_file_type(const char *path)
 {
     int len = 0;
 
@@ -22,16 +22,35 @@ static int check_file_type(char *path)
     return SUCCESS;
 }
 
-int convert_asm(char *path)
+static int init_compil(asm_t *compiler, const char *path)
+{
+    if (compiler == NULL)
+        return ERROR;
+    if (check_file_type(path) != SUCCESS)
+        return ERROR;
+    if ((compiler->name_cor = get_name_cor(path)) == NULL)
+        return ERROR;
+    if ((compiler->full_file_str = get_file(path)) == NULL)
+        return ERROR;
+    if (skip_header(compiler) == ERROR)
+        return ERROR;
+    return SUCCESS;
+}
+
+static void destroy_struct(asm_t *compiler)
+{
+    free(compiler->full_file_str);
+    free(compiler->name_cor);
+}
+
+int convert_asm(const char *path)
 {
     asm_t compiler = {0};
 
-    if (check_file_type(path) != SUCCESS)
+    if (init_compil(&compiler, path) != SUCCESS)
         return ERROR;
-    if ((compiler.full_file_str = get_file(path)) == NULL)
+    if (write_compiled(&compiler) == ERROR)
         return ERROR;
-    if (skip_header(&compiler) == ERROR)
-        return ERROR;
-    free(compiler.full_file_str);
+    destroy_struct(&compiler);
     return SUCCESS;
 }
