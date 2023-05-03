@@ -10,11 +10,13 @@
 
     #include "op.h"
 
+    #define EXTENSION_COMP ".cor"
+    #define LEN_EXTENSION 4
     typedef struct asm_s {
         header_t header;
         int fd_res;
         char *buf;
-        char *name;
+        char *name_cor;
         char *full_file_str;
         int cursor;
     } asm_t;

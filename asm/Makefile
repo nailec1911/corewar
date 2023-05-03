@@ -13,6 +13,7 @@ SRC	=	asm.c	\
 		init/skip_header.c	\
 		init/skip_free_space.c	\
 		init/skip_name.c	\
+		init/get_name_cor.c	\
 		init/skip_comment.c	\
 		utils/check_word.c	\
 		utils/is_empty_line.c	\
