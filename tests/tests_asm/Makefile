@@ -8,13 +8,30 @@
 SOURCE_DIR	=	../../asm/src/
 
 SRC	=	asm.c	\
-		op.c
+		op.c	\
+		init/init_compil.c	\
+		init/get_file.c	\
+		init/skip_header.c	\
+		init/skip_free_space.c	\
+		init/skip_name.c	\
+		init/get_name_cor.c	\
+		write_compiled/write_compiled.c	\
+		write_compiled/write_header.c	\
+		init/skip_comment.c	\
+		utils/check_word.c	\
+		utils/is_empty_line.c	\
+		utils/peek.c	\
+		utils/swap_endian.c	\
+		utils/print_error.c
 
 SRC_MAIN	=	../../asm/src/main.c
 
 OBJ	=	$(addprefix $(SOURCE_DIR), $(SRC:.c=.o)) $(SRC_MAIN:.c=.o)
 
-TO_TEST	=	tests/test_function.c
+TO_TEST	=	test_swap_endian.c	\
+			test_utils.c	\
+			test_init.c	\
+			test_skip_header.c
 
 OBJ_TEST = $(addprefix $(SOURCE_DIR), $(SRC:.c=.o)) $(TO_TEST:.c=.o)
 

@@ -6,6 +6,7 @@
 */
 
 #include <stddef.h>
+#include "op.h"
 
 int check_word(const char *str, int from, const char *word)
 {
@@ -19,5 +20,8 @@ int check_word(const char *str, int from, const char *word)
         if (str[from + space + len] != word[len])
             return -1;
     }
+    if (str[from + space + len] != ' ' && str[from + space + len] != '\t'
+    && str[from + space + len] != '\n')
+        return -1;
     return space + len;
 }

@@ -26,7 +26,7 @@ char *get_file(const char *name)
     if ((res = malloc(sizeof(char) * (len + 1))) == NULL)
         return NULL;
     if (lseek(fd, 0, SEEK_SET) < 0)
-        return NULL;;
+        return NULL;
     if (read(fd, res, len) < len - 1)
         return NULL;
     close(fd);
