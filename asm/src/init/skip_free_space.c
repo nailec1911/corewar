@@ -10,7 +10,7 @@
 #include "asm.h"
 #include "op.h"
 
-static int skip_comment(asm_t *compiler)
+static int skip_user_comment(asm_t *compiler)
 {
     if (compiler == NULL)
         return ERROR;
@@ -31,7 +31,7 @@ int skip_free_space(asm_t *compiler)
         || compiler->full_file_str[compiler->cursor] == COMMENT_CHAR) {
 
         if (compiler->full_file_str[compiler->cursor] == COMMENT_CHAR
-        && skip_comment(compiler) == ERROR)
+        && skip_user_comment(compiler) == ERROR)
             return ERROR;
         else
             compiler->cursor += 1;

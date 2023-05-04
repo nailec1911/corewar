@@ -10,6 +10,7 @@
 
     #include "asm.h"
 
+    int init_compil(asm_t *compiler, const char *path);
     char *get_name_cor(const char *name);
     int skip_free_space(asm_t *compiler);
     int skip_name(asm_t *compiler);

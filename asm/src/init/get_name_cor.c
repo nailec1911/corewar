@@ -18,9 +18,9 @@ char *get_name_cor(const char *name)
     if (name == NULL)
         return NULL;
     for (; name[len] != '\0'; len += 1);
-    if ((new = malloc(sizeof(char) * (len + 2))) == NULL)
+    if ((new = malloc(sizeof(char) * (len + LEN_EXTENSION))) == NULL)
         return NULL;
-    for (; ind < len - 3; ind += 1)
+    for (; ind < len - 2; ind += 1)
         new[ind] = name[ind];
     for (int i = 0; i < LEN_EXTENSION; i += 1)
         new[i + ind] = EXTENSION_COMP[i];
