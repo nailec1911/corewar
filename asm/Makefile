@@ -9,6 +9,7 @@ SOURCE_DIR	=	src/
 
 SRC	=	asm.c	\
 		op.c	\
+		init/init_compil.c	\
 		init/get_file.c	\
 		init/skip_header.c	\
 		init/skip_free_space.c	\

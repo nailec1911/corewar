@@ -5,6 +5,7 @@
 ** skip_name
 */
 
+#include <stddef.h>
 #include "asm.h"
 #include "macro_errors.h"
 #include "my_utils.h"
@@ -31,6 +32,8 @@ int skip_name(asm_t *compiler)
 {
     int offset = 0;
 
+    if (compiler == NULL)
+        return ERROR;
     if ((offset = check_word
     (compiler->full_file_str, compiler->cursor, NAME_CMD_STRING)) < 5)
         return ERROR;

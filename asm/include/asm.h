@@ -18,6 +18,7 @@
         char *buf;
         char *name_cor;
         char *full_file_str;
+        int len_file;
         int cursor;
     } asm_t;
 
