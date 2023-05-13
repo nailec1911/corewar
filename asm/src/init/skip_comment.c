@@ -15,7 +15,7 @@ static int fill_comment(asm_t *compiler)
     int i = 0;
 
     while (peek(compiler) != '"'
-    && peek(compiler) != '\0') {
+    && peek(compiler) != '\0' && peek(compiler) != '\n') {
         if (i >= COMMENT_LENGTH)
             return ERROR;
         compiler->header.comment[i] = peek(compiler);
