@@ -15,10 +15,10 @@
     #define LEN_EXTENSION 4
 
     typedef struct args_s {
-        // int type
         args_type_t type;
         char *label;
         int value;
+        int size_val;
     } args_t;
 
     typedef struct instruction_s {

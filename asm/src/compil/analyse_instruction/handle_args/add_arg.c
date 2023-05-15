@@ -15,6 +15,7 @@ static int add_register(instruction_t *line, char *param)
     if (!line || !param)
         return ERROR;
     line->args[line->nb_args - 1].type = T_REG;
+    line->args[line->nb_args - 1].size_val = 1;
     line->args[line->nb_args - 1].value = easy_get_nb(param);
     if (line->args[line->nb_args - 1].value <= 0
     || line->args[line->nb_args - 1].value > REG_NUMBER)
@@ -27,6 +28,7 @@ static int add_direct(asm_t *compiler, instruction_t *line, char *param)
     if (!line || !param)
         return ERROR;
     line->args[line->nb_args - 1].type = T_DIR;
+    line->args[line->nb_args - 1].size_val = DIR_SIZE;
     if (param[0] == LABEL_CHAR) {
         if (get_value_label(compiler, line, param + 1) == ERROR)
             return ERROR;
@@ -41,6 +43,7 @@ static int add_indirect(asm_t *compiler, instruction_t *line, char *param)
     if (!line || !param)
         return ERROR;
     line->args[line->nb_args - 1].type = T_IND;
+    line->args[line->nb_args - 1].size_val = IND_SIZE;
     if (param[0] == LABEL_CHAR) {
         if (get_value_label(compiler, line, param + 1) == ERROR)
             return ERROR;

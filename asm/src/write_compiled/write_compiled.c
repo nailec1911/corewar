@@ -29,6 +29,11 @@ int write_compiled(asm_t *compiler)
         return ERROR;
     if (write_header(compiler->fd_res, &compiler->header) == ERROR)
         return ERROR;
+    for (int i = 0; compiler->tab_instruction[i]; i += 1) {
+        if (write_command(compiler->fd_res, compiler,
+        compiler->tab_instruction[i]) == ERROR)
+            return ERROR;
+    }
     close(compiler->fd_res);
     return SUCCESS;
 }
