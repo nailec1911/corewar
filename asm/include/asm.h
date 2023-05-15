@@ -8,6 +8,7 @@
 #ifndef ASM_H_
     #define ASM_H_
 
+    #include <stdint.h>
     #include "op.h"
 
     #define EXTENSION_COMP ".cor"
@@ -24,6 +25,7 @@
         char *line;
         char *label;
         op_t op_type;
+        uint8_t coding_byte;
         args_t args[MAX_ARGS_NUMBER];
         int nb_args;
         char *name_op;
