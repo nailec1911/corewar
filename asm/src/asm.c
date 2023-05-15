@@ -25,8 +25,8 @@ int convert_asm(const char *path)
     if (init_compil(&compiler, path) != SUCCESS)
         return ERROR;
     compiler.buf = compiler.full_file_str + compiler.cursor;
-    get_tab_instruction(&compiler);
-
+    if (parse_prog(&compiler) == ERROR)
+        return ERROR;
     if (write_compiled(&compiler) == ERROR)
         return ERROR;
     destroy_struct(&compiler);

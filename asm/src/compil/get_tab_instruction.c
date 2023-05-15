@@ -17,6 +17,7 @@ static int handle_line(asm_t *compiler, char *line)
     if (is_empty_line(line))
         return SUCCESS;
     new = malloc(sizeof(instruction_t));
+    *new = (instruction_t){0};
     new->line = my_strdup(line);
     if (!new)
         return ERROR;

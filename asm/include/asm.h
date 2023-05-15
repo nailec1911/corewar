@@ -17,6 +17,9 @@
     typedef struct instruction_s {
         char *line;
         char *label;
+        op_t op_type;
+        //args;
+        char *name_op;
     } instruction_t;
 
     typedef struct asm_s {

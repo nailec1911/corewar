@@ -15,7 +15,11 @@ SRC	=	asm.c	\
 		init/skip_free_space.c	\
 		init/skip_name.c	\
 		init/get_name_cor.c	\
+		compil/parse_prog.c \
 		compil/get_tab_instruction.c	\
+		compil/analyse_instruction/analyse_instruction.c	\
+		compil/analyse_instruction/is_label.c	\
+		compil/analyse_instruction/search_cmd.c	\
 		write_compiled/write_compiled.c	\
 		write_compiled/write_header.c	\
 		init/skip_comment.c	\
@@ -26,6 +30,7 @@ SRC	=	asm.c	\
 		utils/add_elem_to_array.c	\
 		utils/my_strlen.c	\
 		utils/my_strdup.c	\
+		utils/my_strcmp.c	\
 		utils/check_word.c	\
 		utils/is_empty_line.c	\
 		utils/peek.c	\
