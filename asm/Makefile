@@ -23,6 +23,7 @@ SRC	=	asm.c	\
 		compil/analyse_instruction/handle_args/handle_args.c	\
 		compil/analyse_instruction/handle_args/add_arg.c	\
 		compil/analyse_instruction/handle_args/get_value_label.c	\
+		compil/analyse_instruction/check_instruction.c	\
 		write_compiled/write_compiled.c	\
 		write_compiled/write_header.c	\
 		init/skip_comment.c	\

@@ -19,6 +19,8 @@ int parse_prog(asm_t *compiler)
         if (analyse_instruction(compiler, compiler->tab_instruction[i])
         == ERROR)
             return ERROR;
+        if (check_instruction(compiler, compiler->tab_instruction[i]) == ERROR)
+            return ERROR;
     }
     return SUCCESS;
 }
