@@ -13,12 +13,19 @@
     #define EXTENSION_COMP ".cor"
     #define LEN_EXTENSION 4
 
+    typedef struct args_s {
+        // int type
+        args_type_t type;
+        char *label;
+        int value;
+    } args_t;
 
     typedef struct instruction_s {
         char *line;
         char *label;
         op_t op_type;
-        //args;
+        args_t args[MAX_ARGS_NUMBER];
+        int nb_args;
         char *name_op;
     } instruction_t;
 

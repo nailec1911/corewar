@@ -20,6 +20,9 @@ SRC	=	asm.c	\
 		compil/analyse_instruction/analyse_instruction.c	\
 		compil/analyse_instruction/is_label.c	\
 		compil/analyse_instruction/search_cmd.c	\
+		compil/analyse_instruction/handle_args/handle_args.c	\
+		compil/analyse_instruction/handle_args/add_arg.c	\
+		compil/analyse_instruction/handle_args/get_value_label.c	\
 		write_compiled/write_compiled.c	\
 		write_compiled/write_header.c	\
 		init/skip_comment.c	\
@@ -31,6 +34,7 @@ SRC	=	asm.c	\
 		utils/my_strlen.c	\
 		utils/my_strdup.c	\
 		utils/my_strcmp.c	\
+		utils/easy_get_nb.c	\
 		utils/check_word.c	\
 		utils/is_empty_line.c	\
 		utils/peek.c	\

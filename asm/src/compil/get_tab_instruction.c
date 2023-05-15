@@ -10,14 +10,27 @@
 #include "my_utils.h"
 #include "macro_errors.h"
 
+static void remove_comment(char *line)
+{
+    int i = 0;
+
+    if (!line)
+        return;
+    for (; line[i] != '\0' && line[i] != COMMENT_CHAR; i += 1);
+    for (; line[i] != '\0'; i += 1)
+        line[i] = '\0';
+}
+
 static int handle_line(asm_t *compiler, char *line)
 {
     instruction_t *new = NULL;
 
     if (is_empty_line(line))
         return SUCCESS;
+
     new = malloc(sizeof(instruction_t));
     *new = (instruction_t){0};
+    remove_comment(line);
     new->line = my_strdup(line);
     if (!new)
         return ERROR;

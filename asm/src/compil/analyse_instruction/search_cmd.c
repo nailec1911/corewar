@@ -15,7 +15,7 @@ op_t search_cmd(char *name)
     int res = 0;
     op_t error = {0};
 
-    for (int i = 0; op_tab[i].code != NULL; i += 1){
+    for (int i = 0; op_tab[i].code != 0; i += 1){
         res = my_strcmp(name, op_tab[i].mnemonique);
         if (res == ERROR)
             return error;
