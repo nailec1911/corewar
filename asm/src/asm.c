@@ -8,8 +8,8 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include "macro_errors.h"
-#include "asm.h"
 #include "init.h"
+#include "compil.h"
 #include "write_compiled.h"
 
 static void destroy_struct(asm_t *compiler)
@@ -23,6 +23,9 @@ int convert_asm(const char *path)
     asm_t compiler = {0};
 
     if (init_compil(&compiler, path) != SUCCESS)
+        return ERROR;
+    compiler.buf = compiler.full_file_str + compiler.cursor;
+    if (parse_prog(&compiler) == ERROR)
         return ERROR;
     if (write_compiled(&compiler) == ERROR)
         return ERROR;

@@ -12,6 +12,16 @@
 
     #define EXTENSION_COMP ".cor"
     #define LEN_EXTENSION 4
+
+
+    typedef struct instruction_s {
+        char *line;
+        char *label;
+        op_t op_type;
+        //args;
+        char *name_op;
+    } instruction_t;
+
     typedef struct asm_s {
         header_t header;
         int fd_res;
@@ -20,6 +30,8 @@
         char *full_file_str;
         int len_file;
         int cursor;
+        instruction_t **tab_instruction;
+        int nb_instruction;
     } asm_t;
 
     char peek(asm_t *compil);
