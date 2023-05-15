@@ -8,6 +8,11 @@
 SOURCE_DIR	=	src/
 
 SRC	=	corewar.c	\
+		parsing.c	\
+		utils/mini_getnbr.c	\
+		utils/my_str_isnum.c	\
+		utils/my_strcmp.c	\
+		flags/parse_dump.c	\
 		op.c
 
 SRC_MAIN	=	src/main.c
