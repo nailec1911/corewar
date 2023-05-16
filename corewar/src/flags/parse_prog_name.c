@@ -11,16 +11,18 @@
 #include "useful_tools.h"
 #include "macro_errors.h"
 
-int parse_prog_name(corewar_t *corewar, char **argv, int index)
+int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone)
 {
-    if (argv[index] == NULL)
-        return ERROR;
-    if (open(argv[index], O_RDONLY) == -1)
-        return ERROR;
-    corewar->program[corewar->ind_prog].prog_name = my_strdup(argv[index]);
-    if (corewar->program[corewar->ind_prog].prog_name == NULL)
+    corewar->program[corewar->ind_prog].prog_name =
+    open(argv[index], O_RDONLY);
+    if (corewar->program[corewar->ind_prog].prog_name == -1)
         return ERROR;
     corewar->increment += 1;
+    if (alone) {
+        corewar->program[corewar->ind_prog].prog_number =
+        corewar->nb_prog_number;
+        corewar->nb_prog_number += 1;
+    }
     corewar->ind_prog += 1;
     return SUCCESS;
 }

@@ -11,7 +11,7 @@
 #include "flag_management.h"
 #include "useful_tools.h"
 #include "macro_errors.h"
-int parse_prog_name(corewar_t *corewar, char **argv, int index);
+int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone);
 
 int parse_flag(char **argv, int index, corewar_t *corewar)
 {
@@ -22,7 +22,7 @@ int parse_flag(char **argv, int index, corewar_t *corewar)
     corewar->program =
     realloc(corewar->program, sizeof(prog_t) * corewar->nb_prog + 1);
     corewar->nb_prog += 1;
-    if (parse_prog_name(corewar, argv, index) == ERROR)
+    if (parse_prog_name(corewar, argv, index, true) == ERROR)
         return ERROR;
     return SUCCESS;
 }
