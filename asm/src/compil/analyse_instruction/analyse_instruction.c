@@ -39,15 +39,15 @@ int analyse_instruction(asm_t *compiler, instruction_t *line)
 
     if (!compiler)
         return ERROR;
-
     splited = my_str_to_word_array(line->line, sep);
-
     if (is_label(splited[0])) {
         if (decla_label(compiler, line, splited) == ERROR)
             return ERROR;
         label = 1;
     }
     if (set_info_cmd(compiler, line, splited + label) == ERROR)
+        return ERROR;
+    if (handle_args(compiler, line, splited + label + 1) == ERROR)
         return ERROR;
     free_array(splited);
     return SUCCESS;

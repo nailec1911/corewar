@@ -8,17 +8,26 @@
 #ifndef ASM_H_
     #define ASM_H_
 
+    #include <stdint.h>
     #include "op.h"
 
     #define EXTENSION_COMP ".cor"
     #define LEN_EXTENSION 4
 
+    typedef struct args_s {
+        args_type_t type;
+        char *label;
+        int value;
+        int size_val;
+    } args_t;
 
     typedef struct instruction_s {
         char *line;
         char *label;
         op_t op_type;
-        //args;
+        uint8_t coding_byte;
+        args_t args[MAX_ARGS_NUMBER];
+        int nb_args;
         char *name_op;
     } instruction_t;
 

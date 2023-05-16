@@ -12,6 +12,8 @@
 
     int my_strlen(char const *const str);
     char *my_strdup(char const *const str);
+    int my_strcmp(char *src, char *dest);
+    int easy_get_nb(char const *str);
 
     char **my_str_to_word_array(char *str, char const *separator);
     void free_array(char **to_free);
@@ -21,6 +23,6 @@
     int print_error(char *error);
     int check_word(const char *str, int from, const char *word);
     bool is_empty_line(const char *line);
-    int swap_endian_int32(int nb);
+    int swap_endian(int nb, int nb_byte);
 
 #endif /* !MY_UTILS_H_ */

@@ -16,7 +16,7 @@ bool is_empty_line(const char *line)
     for (int i = 0; line[i] != '\n' && line[i] != '\0'; i += 1) {
         if (line[i] == COMMENT_CHAR)
             return true;
-        if (line[i] != ' ' && line[i] != '\t')
+        if (line[i] != ' ' && line[i] != '\t' && line[i] != ',')
             return false;
     }
     return true;

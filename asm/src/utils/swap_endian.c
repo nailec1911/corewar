@@ -7,12 +7,16 @@
 
 #include <stdint.h>
 
-int swap_endian_int32(int nb)
+int swap_endian(int nb, int nb_byte)
 {
-    uint8_t b1 = nb >> 24;
-    uint8_t b2 = ((nb >> 16) - (b1 << 8));
-    uint8_t b3 = ((nb >> 8) - (b1 << 16) - (b2 << 8));
-    uint8_t b4 = (nb - (b1 << 24) - (b2 << 16) - (b3 << 8));
+    uint8_t arr[4] = {nb >> 24 & 0xff,
+                    nb >> 16 & 0xff,
+                    nb >> 8 & 0xff,
+                    nb & 0xff};
 
-    return (b4 << 24) | (b3 << 16) | (b2 << 8) | b1;
+    if (nb_byte == 1)
+        return nb;
+    if (nb_byte == 2)
+        return arr[3] << 8 | arr[2];
+    return arr[3] << 24 | arr[2] << 16 | arr[1] << 8 | arr[0] ;
 }
