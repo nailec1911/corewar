@@ -22,7 +22,7 @@ static int fill_name(asm_t *compiler)
         compiler->cursor += 1;
         i += 1;
     }
-    if (peek(compiler) == '\0')
+    if (peek(compiler) != '"')
         return ERROR;
     compiler->cursor += 1;
     return SUCCESS;
