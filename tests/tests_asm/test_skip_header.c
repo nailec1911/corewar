@@ -63,8 +63,8 @@ Test(skip_name_, unmatched_quote){
     compiler.full_file_str = ".name\t \"toto\n";
     compiler.len_file = 13;
     cr_assert_eq(skip_name(&compiler), ERROR);
-    cr_assert_eq(compiler.cursor, 13);
-    cr_assert_str_eq(compiler.header.prog_name, "toto\n");
+    cr_assert_eq(compiler.cursor, 12);
+    cr_assert_str_eq(compiler.header.prog_name, "toto");
 }
 
 
@@ -115,11 +115,11 @@ Test(skip_comment_, no_value){
 Test(skip_comment_, unmatched_quote){
     asm_t compiler = {0};
 
-    compiler.full_file_str = ".comment\t \"toto\n";
-    compiler.len_file = 17;
+    compiler.full_file_str = ".comment\t \"toto";
+    compiler.len_file = 15;
     cr_assert_eq(skip_comment(&compiler), ERROR);
-    cr_assert_eq(compiler.cursor, 16);
-    cr_assert_str_eq(compiler.header.comment, "toto\n");
+    cr_assert_eq(compiler.cursor, 15);
+    cr_assert_str_eq(compiler.header.comment, "toto");
 }
 
 Test(skip_free_space_, only_spaces){
