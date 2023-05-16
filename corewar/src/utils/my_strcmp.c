@@ -6,19 +6,13 @@
 */
 
 #include <stdbool.h>
-
-int len_str(char const *str)
-{
-    int i = 0;
-    for (; str[i] != '\0'; i += 1);
-    return i;
-}
+int my_strlen(char const *const str);
 
 bool my_strcmp(char const *s1, char const *s2)
 {
     int i = 0;
-    int length_one = len_str(s1);
-    int length_two = len_str(s2);
+    int length_one = my_strlen(s1);
+    int length_two = my_strlen(s2);
 
     if (length_one != length_two)
         return false;

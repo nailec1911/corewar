@@ -8,15 +8,15 @@
 #include <stdbool.h>
 #include "macro_errors.h"
 #include "struct_corewar.h"
-int mini_getnbr(char const * str);
-bool my_str_isnum(char const *str);
+#include "useful_tools.h"
 
-int parse_dump(corewar_t *corewar, char *next_arg)
+int parse_dump(corewar_t *corewar, char **argv, int index)
 {
-    if (!next_arg)
+    if (!argv[index + 1])
         return ERROR;
-    if (!my_str_isnum(next_arg))
+    if (!my_str_isnum(argv[index + 1]))
         return ERROR;
-    corewar->nb_cycles = mini_getnbr(next_arg);
+    corewar->nb_cycles = mini_getnbr(argv[index + 1]);
+    corewar->increment = 2;
     return SUCCESS;
 }

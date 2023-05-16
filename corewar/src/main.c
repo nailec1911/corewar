@@ -10,6 +10,7 @@ int corewar(char *argv[]);
 
 int main(const int argc, char *argv[])
 {
-    (void)argc;
+    if (argc == 1)
+        return ERROR;
     return corewar(argv);
 }
