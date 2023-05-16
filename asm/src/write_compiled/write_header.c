@@ -14,8 +14,8 @@ int write_header(const int fd, header_t *header)
 {
     if (header == NULL)
         return ERROR;
-    header->prog_size = swap_endian_int32(header->prog_size);
-    header->magic = swap_endian_int32(header->magic);
+    header->prog_size = swap_endian(header->prog_size, 4);
+    header->magic = swap_endian(header->magic, 4);
     if (write(fd, header, sizeof(header_t)) <= 0)
         return ERROR;
     return SUCCESS;
