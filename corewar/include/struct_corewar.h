@@ -16,6 +16,9 @@
 
     typedef struct corewar_s {
         int nb_cycles;
+        int nb_prog;
+        int increment;
+        int ind_prog;
         prog_t *program;
     } corewar_t;
 
