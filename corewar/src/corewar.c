@@ -6,10 +6,14 @@
 */
 
 #include "macro_errors.h"
+#include "struct_corewar.h"
+int parsing_corewar(char *argv[], corewar_t *corewar);
 
-int corewar(const int argc, char *argv[])
+int corewar(char *argv[])
 {
-    (void)argc;
-    (void)argv;
+    corewar_t corewar = {0};
+
+    if (parsing_corewar(argv, &corewar) == ERROR)
+        return ERROR;
     return SUCCESS;
 }

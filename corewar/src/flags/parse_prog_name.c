@@ -1,0 +1,28 @@
+/*
+** EPITECH PROJECT, 2023
+** corewar
+** File description:
+** parse_prog_name
+*/
+
+#include <unistd.h>
+#include <fcntl.h>
+#include "struct_corewar.h"
+#include "useful_tools.h"
+#include "macro_errors.h"
+
+int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone)
+{
+    corewar->program[corewar->ind_prog].fd_prog =
+    open(argv[index], O_RDONLY);
+    if (corewar->program[corewar->ind_prog].fd_prog == -1)
+        return ERROR;
+    corewar->increment += 1;
+    if (alone) {
+        corewar->program[corewar->ind_prog].prog_number =
+        corewar->nb_prog_number;
+        corewar->nb_prog_number += 1;
+    }
+    corewar->ind_prog += 1;
+    return SUCCESS;
+}
