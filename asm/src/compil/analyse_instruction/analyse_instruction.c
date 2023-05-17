@@ -49,6 +49,8 @@ int analyse_instruction(asm_t *compiler, instruction_t *line)
             return ERROR;
         label = 1;
     }
+    if ((splited + label)[0] == NULL)
+        return SUCCESS;
     if (set_info_cmd(compiler, line, splited + label) == ERROR)
         return ERROR;
     if (handle_args(compiler, line, splited + label + 1) == ERROR)

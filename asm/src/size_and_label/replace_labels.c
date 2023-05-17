@@ -19,9 +19,9 @@ static int replace_label_value(label_t **labels, args_t *arg, int pc)
     return SUCCESS;
 }
 
-static int add_byte_line(label_t **labels, instruction_t *line, int *pc)
+static int replace_in_line(label_t **labels, instruction_t *line, int *pc)
 {
-    if (!labels || !line || !pc)
+    if (!line || !pc)
         return ERROR;
     if (!line->op_type.mnemonique)
         return SUCCESS;
@@ -44,7 +44,7 @@ int replace_labels(asm_t *compiler)
     if (!compiler)
         return ERROR;
     for (int i = 0; compiler->tab_instruction[i]; i += 1) {
-        if (add_byte_line(compiler->labels, compiler->tab_instruction[i], &pc)
+        if (replace_in_line(compiler->labels, compiler->tab_instruction[i], &pc)
         == ERROR)
             return ERROR;
     }
