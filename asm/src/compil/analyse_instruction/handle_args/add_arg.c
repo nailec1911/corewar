@@ -30,7 +30,7 @@ static int add_direct(asm_t *compiler, instruction_t *line, char *param)
     line->args[line->nb_args - 1].type = T_DIR;
     line->args[line->nb_args - 1].size_val = DIR_SIZE;
     if (param[0] == LABEL_CHAR) {
-        if (get_value_label(compiler, line, param + 1) == ERROR)
+        if (get_name_label(compiler, line, param + 1) == ERROR)
             return ERROR;
         return SUCCESS;
     }
@@ -45,7 +45,7 @@ static int add_indirect(asm_t *compiler, instruction_t *line, char *param)
     line->args[line->nb_args - 1].type = T_IND;
     line->args[line->nb_args - 1].size_val = IND_SIZE;
     if (param[0] == LABEL_CHAR) {
-        if (get_value_label(compiler, line, param + 1) == ERROR)
+        if (get_name_label(compiler, line, param + 1) == ERROR)
             return ERROR;
         return SUCCESS;
     }

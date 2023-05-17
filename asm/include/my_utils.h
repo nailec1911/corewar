@@ -14,6 +14,7 @@
     char *my_strdup(char const *const str);
     int my_strcmp(char *src, char *dest);
     int easy_get_nb(char const *str);
+    bool is_in(char c, char *str);
 
     char **my_str_to_word_array(char *str, char const *separator);
     void free_array(char **to_free);

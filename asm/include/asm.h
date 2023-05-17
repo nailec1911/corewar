@@ -14,6 +14,11 @@
     #define EXTENSION_COMP ".cor"
     #define LEN_EXTENSION 4
 
+    typedef struct label_s {
+        char *name;
+        int index_decla;
+    } label_t;
+
     typedef struct args_s {
         args_type_t type;
         char *label;
@@ -28,7 +33,6 @@
         uint8_t coding_byte;
         args_t args[MAX_ARGS_NUMBER];
         int nb_args;
-        char *name_op;
     } instruction_t;
 
     typedef struct asm_s {
@@ -40,6 +44,7 @@
         int len_file;
         int cursor;
         instruction_t **tab_instruction;
+        label_t **labels;
         int nb_instruction;
     } asm_t;
 
