@@ -15,6 +15,7 @@ SRC	=	corewar.c	\
 		utils/my_strlen.c	\
 		utils/my_strcmp.c	\
 		flags/parse_dump.c	\
+		flags/parse_address.c	\
 		flags/parse_prog_name.c	\
 		flags/parse_prog_number.c	\
 		op.c

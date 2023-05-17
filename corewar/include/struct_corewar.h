@@ -9,9 +9,9 @@
     #define STRUCT_COREWAR_H_
 
     typedef struct prog_s {
-        int prog_name;
+        int fd_prog;
         int prog_number;
-        int load_address;
+        unsigned int load_address;
     } prog_t;
 
     typedef struct corewar_s {

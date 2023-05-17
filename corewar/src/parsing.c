@@ -16,7 +16,7 @@ int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone);
 int parse_flag(char **argv, int index, corewar_t *corewar)
 {
     corewar->increment = 0;
-    for (int i = 0; i < 2; i += 1)
+    for (int i = 0; i < 3; i += 1)
         if (my_strcmp(FLAGS[i].flag, argv[index]))
             return FLAGS[i].tab(corewar, argv, index);
     corewar->program =
