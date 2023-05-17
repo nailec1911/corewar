@@ -10,7 +10,7 @@
 #include "create_instruction.h"
 #include "my_utils.h"
 
-int get_value_label(asm_t *compiler, instruction_t *line, char *name)
+int get_name_label(asm_t *compiler, instruction_t *line, char *name)
 {
     if (!compiler || !line || !name)
         return ERROR;

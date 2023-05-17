@@ -15,5 +15,4 @@
     int analyse_instruction(asm_t *compiler, instruction_t *line);
     int check_instruction(asm_t *compiler, instruction_t *line);
 
-
 #endif /* !COMPIL_H_ */
