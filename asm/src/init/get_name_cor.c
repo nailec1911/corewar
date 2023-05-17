@@ -23,7 +23,7 @@ char *get_name_cor(const char *name)
     start_name = len;
     for (; start_name - 1 >= 0 && name[start_name - 1] != '/'; start_name -= 1);
     if ((new = malloc(sizeof(char) * (len - start_name + LEN_EXTENSION)))
-     == NULL)
+    == NULL)
         return NULL;
     for (; ind + start_name < len - 2; ind += 1)
         new[ind] = name[ind + start_name];

@@ -15,7 +15,7 @@ static int replace_label_value(label_t **labels, args_t *arg, int pc)
 
     if (ind_label == -1)
         return ERROR;
-    arg->value = labels[ind_label]->index_decla - pc + 1;
+    arg->value = labels[ind_label]->index_decla - pc;
     return SUCCESS;
 }
 
@@ -25,15 +25,16 @@ static int replace_in_line(label_t **labels, instruction_t *line, int *pc)
         return ERROR;
     if (!line->op_type.mnemonique)
         return SUCCESS;
-    *pc += 1;
-    if (!(line->op_type.nbr_args == 1 && line->op_type.code != 16))
-        *pc += 1;
     for (int i = 0; i < line->nb_args; i += 1) {
         if (line->args[i].label
         && replace_label_value(labels, &line->args[i], *pc) == ERROR)
             return ERROR;
-        *pc += line->args[i].size_val;
     }
+    *pc += 1;
+    if (!(line->op_type.nbr_args == 1 && line->op_type.code != 16))
+        *pc += 1;
+    for (int i = 0; i < line->nb_args; i += 1)
+        *pc += line->args[i].size_val;
     return SUCCESS;
 }
 
