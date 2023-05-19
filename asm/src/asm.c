@@ -13,10 +13,39 @@
 #include "size_and_label.h"
 #include "write_compiled.h"
 
+static void free_args(args_t *args)
+{
+    if (!args)
+        return;
+    for (int i = 0; i < MAX_ARGS_NUMBER; i += 1) {
+        if (args[i].label)
+            free(args[i].label);
+    }
+}
+
+static void free_tab_instruction(instruction_t **tab)
+{
+    if (!tab)
+        return;
+    for (int i = 0; tab[i]; i += 1) {
+        if (tab[i]->label)
+            free(tab[i]->label);
+        if (tab[i]->line)
+            free(tab[i]->line);
+        free_args(tab[i]->args);
+        free(tab[i]);
+    }
+    free(tab);
+}
+
 static void destroy_struct(asm_t *compiler)
 {
-    free(compiler->full_file_str);
-    free(compiler->name_cor);
+    if (compiler->full_file_str)
+        free(compiler->full_file_str);
+    if (compiler->name_cor)
+        free(compiler->name_cor);
+    if (compiler->tab_instruction)
+        free_tab_instruction(compiler->tab_instruction);
 }
 
 int convert_asm(const char *path)
@@ -26,14 +55,13 @@ int convert_asm(const char *path)
     if (init_compil(&compiler, path) != SUCCESS)
         return ERROR;
     compiler.buf = compiler.full_file_str + compiler.cursor;
-    if (parse_prog(&compiler) == ERROR)
+    if (parse_prog(&compiler) == ERROR
+    || count_bytes(&compiler) == ERROR
+    || replace_labels(&compiler) == ERROR
+    || write_compiled(&compiler) == ERROR) {
+        destroy_struct(&compiler);
         return ERROR;
-    if (count_bytes(&compiler) == ERROR)
-        return ERROR;
-    if (replace_labels(&compiler) == ERROR)
-        return ERROR;
-    if (write_compiled(&compiler) == ERROR)
-        return ERROR;
+    }
     destroy_struct(&compiler);
     return SUCCESS;
 }

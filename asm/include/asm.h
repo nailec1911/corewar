@@ -45,7 +45,6 @@
         int cursor;
         instruction_t **tab_instruction;
         label_t **labels;
-        int nb_instruction;
     } asm_t;
 
     char peek(asm_t *compil);
