@@ -26,6 +26,5 @@ int corewar(char *argv[])
     for (int i = 0; i < MEM_SIZE; ++i)
         corewar.memory[i] = VALID_SPACE;
     load_programs(&corewar);
-    memory_dump(corewar.memory);
     return SUCCESS;
 }

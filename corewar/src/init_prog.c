@@ -17,7 +17,7 @@ static void set_header(prog_t *prog)
     fseek(prog->prog_file, 0, SEEK_SET);
     prog->header = malloc(sizeof(header_t));
     fread(prog->header, sizeof(header_t), 1, prog->prog_file);
-    prog->header->magic = swap_endian(prog->header->magic, 4); 
+    prog->header->magic = swap_endian(prog->header->magic, 4);
     prog->header->prog_size = swap_endian(prog->header->prog_size, 4);
 }
 

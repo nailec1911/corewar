@@ -24,14 +24,16 @@ static bool is_valid_placement(uint8_t memory[MEM_SIZE], prog_t *prog)
     return true;
 }
 
-static void load_program_at_specific_addr(prog_t *prog, uint8_t memory[MEM_SIZE], int addr)
+static void
+load_program_at_specific_addr(prog_t *prog, uint8_t memory[MEM_SIZE], int addr)
 {
     for (int i = 0; i < prog->header->prog_size; ++i) {
         memory[(addr + i) % MEM_SIZE] = prog->program[i];
     }
 }
 
-static void get_pool_nbr(memory_pool_t mempool[MEM_SIZE / 2], uint8_t memory[MEM_SIZE])
+static void
+get_pool_nbr(memory_pool_t mempool[MEM_SIZE / 2], uint8_t memory[MEM_SIZE])
 {
     int idx = 0;
 
@@ -64,15 +66,12 @@ int load_programs(corewar_t *corewar)
 {
     memory_pool_t mempool[MEM_SIZE / 2] = {0};
     int nb_prog_to_place = corewar->ind_prog;
-
     for (int i = 0; i < MEM_SIZE / 2; ++i) {
         mempool[i].addr = -1;
         mempool[i].size = 0;
     }
-
     if (!corewar)
         return ERROR;
-
     for (int i = 0; i < corewar->ind_prog; ++i) {
         prog_t prog = corewar->program[i];
         if (prog.load_address != -1 && !is_valid_placement(corewar->memory, &prog))
