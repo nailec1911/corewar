@@ -40,7 +40,7 @@
         int nb_prog_number;
         prog_t *program;
 
-        int8_t memory[MEM_SIZE];
+        uint8_t memory[MEM_SIZE];
 
         int nb_live_counter;
 
@@ -59,6 +59,6 @@
     int init_prog(prog_t *prog);
     int swap_endian(int value, int nb_byte);
     int load_programs(corewar_t *corewar);
-    void memory_dump(int8_t memory[MEM_SIZE]);
+    void memory_dump(uint8_t memory[MEM_SIZE]);
 
 #endif /* !STRUCT_COREWAR_H_ */

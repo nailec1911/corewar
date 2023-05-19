@@ -11,7 +11,7 @@
 
 #include "op.h"
 
-void memory_dump(int8_t memory[MEM_SIZE])
+void memory_dump(uint8_t memory[MEM_SIZE])
 {
     int i = 0;
 

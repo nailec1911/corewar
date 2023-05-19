@@ -21,6 +21,7 @@ int parse_flag(char **argv, int index, corewar_t *corewar)
             return FLAGS[i].tab(corewar, argv, index);
     corewar->program =
     realloc(corewar->program, sizeof(prog_t) * corewar->nb_prog + 1);
+    corewar->program[corewar->ind_prog].load_address = -1;
     corewar->nb_prog += 1;
     if (parse_prog_name(corewar, argv, index, true) == ERROR)
         return ERROR;

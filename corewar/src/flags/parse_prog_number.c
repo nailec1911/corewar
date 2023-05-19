@@ -35,6 +35,7 @@ int parse_prog_number(corewar_t *corewar, char **argv, int index)
         return ERROR;
     corewar->program = realloc(corewar->program,
     sizeof(prog_t) * corewar->nb_prog + 1);
+    corewar->program[corewar->ind_prog].load_address = -1;
     corewar->nb_prog += 1;
     corewar->program[corewar->ind_prog].prog_number =
     mini_getnbr(argv[index + 1]);

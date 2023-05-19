@@ -12,7 +12,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-static bool is_valid_placement(int8_t memory[MEM_SIZE], prog_t *prog)
+static bool is_valid_placement(uint8_t memory[MEM_SIZE], prog_t *prog)
 {
     printf("entrypoint %d\n", prog->load_address);
     for (int i = 0; i < prog->header->prog_size; ++i) {
@@ -24,14 +24,14 @@ static bool is_valid_placement(int8_t memory[MEM_SIZE], prog_t *prog)
     return true;
 }
 
-static void load_program_at_specific_addr(prog_t *prog, int8_t memory[MEM_SIZE], int addr)
+static void load_program_at_specific_addr(prog_t *prog, uint8_t memory[MEM_SIZE], int addr)
 {
     for (int i = 0; i < prog->header->prog_size; ++i) {
         memory[(addr + i) % MEM_SIZE] = prog->program[i];
     }
 }
 
-static void get_pool_nbr(memory_pool_t mempool[MEM_SIZE / 2], int8_t memory[MEM_SIZE])
+static void get_pool_nbr(memory_pool_t mempool[MEM_SIZE / 2], uint8_t memory[MEM_SIZE])
 {
     int idx = 0;
 
@@ -77,9 +77,10 @@ int load_programs(corewar_t *corewar)
         prog_t prog = corewar->program[i];
         if (prog.load_address != -1 && !is_valid_placement(corewar->memory, &prog))
             return ERROR;
-        else
+        if (prog.load_address != -1) {
             load_program_at_specific_addr(&prog, corewar->memory, prog.load_address);
-        nb_prog_to_place++;
+            nb_prog_to_place++;
+        }
     }
     get_pool_nbr(mempool, corewar->memory);
     sort_program(&corewar->program, corewar->ind_prog);
