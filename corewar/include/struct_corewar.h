@@ -8,25 +8,57 @@
 #ifndef STRUCT_COREWAR_H_
     #define STRUCT_COREWAR_H_
 
+    #include "op.h"
+    #include <stdio.h>
+    #include <stdint.h>
+
+    #define VALID_SPACE 0
+
     typedef struct prog_s {
-        int fd_prog;
+
+        FILE *prog_file;
         int prog_number;
-        unsigned int load_address;
+
+        int load_address;
+        header_t *header;
+
+        char *program;
+
+        int registers[REG_NUMBER];
+        int pc;
+        int carry;
+
     } prog_t;
 
     typedef struct corewar_s {
-        //nombre de cycle de dump : -dump
-        int nb_cycles;
-        //nombre de programmes
+
+        int nb_cycles_to_dump;
+
         int nb_prog;
-        //valeur d'incrémentation pour le parsing
         int increment;
-        //indice du prochain programme si il y'en a un
         int ind_prog;
-        //auto-incrémentation du numéro des programmes
         int nb_prog_number;
-        //structure contenant les infos du programme
         prog_t *program;
+
+        int8_t memory[MEM_SIZE];
+
+        int nb_live_counter;
+
     } corewar_t;
+
+    typedef struct memory_pool_s {
+        int8_t addr;
+        size_t size;
+    } memory_pool_t;
+
+    typedef  struct memory_pool_list_s {
+        memory_pool_t mempool[MEM_SIZE / 2];
+        int nbr_mempool;
+    } memory_pool_list_t;
+
+    int init_prog(prog_t *prog);
+    int swap_endian(int value, int nb_byte);
+    int load_programs(corewar_t *corewar);
+    void memory_dump(int8_t memory[MEM_SIZE]);
 
 #endif /* !STRUCT_COREWAR_H_ */

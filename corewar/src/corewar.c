@@ -6,7 +6,9 @@
 */
 
 #include "macro_errors.h"
+#include "op.h"
 #include "struct_corewar.h"
+
 int parsing_corewar(char *argv[], corewar_t *corewar);
 
 int corewar(char *argv[])
@@ -15,5 +17,15 @@ int corewar(char *argv[])
 
     if (parsing_corewar(argv, &corewar) == ERROR)
         return ERROR;
+
+    for (int i = 0; i < corewar.ind_prog; ++i) {
+        init_prog(&corewar.program[i]);
+        if (corewar.program[i].header->magic != COREWAR_EXEC_MAGIC)
+            return ERROR;
+    }
+    for (int i = 0; i < MEM_SIZE; ++i)
+        corewar.memory[i] = VALID_SPACE;
+    load_programs(&corewar);
+    memory_dump(corewar.memory);
     return SUCCESS;
 }

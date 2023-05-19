@@ -1,0 +1,850 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/asm.o",
+      "src/asm.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/asm.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/asm.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/op.o",
+      "src/op.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/op.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/op.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/init/init_compil.o",
+      "src/init/init_compil.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/init/init_compil.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/init/init_compil.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/init/get_file.o",
+      "src/init/get_file.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/init/get_file.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/init/get_file.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/init/skip_header.o",
+      "src/init/skip_header.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/init/skip_header.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/init/skip_header.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/init/skip_free_space.o",
+      "src/init/skip_free_space.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/init/skip_free_space.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/init/skip_free_space.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/init/skip_name.o",
+      "src/init/skip_name.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/init/skip_name.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/init/skip_name.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/init/get_name_cor.o",
+      "src/init/get_name_cor.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/init/get_name_cor.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/init/get_name_cor.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/compil/parse_prog.o",
+      "src/compil/parse_prog.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/compil/parse_prog.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/compil/parse_prog.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/compil/get_tab_instruction.o",
+      "src/compil/get_tab_instruction.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/compil/get_tab_instruction.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/compil/get_tab_instruction.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/compil/analyse_instruction/analyse_instruction.o",
+      "src/compil/analyse_instruction/analyse_instruction.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/analyse_instruction.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/analyse_instruction.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/compil/analyse_instruction/is_label.o",
+      "src/compil/analyse_instruction/is_label.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/is_label.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/is_label.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/compil/analyse_instruction/search_cmd.o",
+      "src/compil/analyse_instruction/search_cmd.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/search_cmd.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/search_cmd.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/compil/analyse_instruction/handle_args/handle_args.o",
+      "src/compil/analyse_instruction/handle_args/handle_args.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/handle_args/handle_args.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/handle_args/handle_args.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/compil/analyse_instruction/handle_args/add_arg.o",
+      "src/compil/analyse_instruction/handle_args/add_arg.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/handle_args/add_arg.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/handle_args/add_arg.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/compil/analyse_instruction/handle_args/get_name_label.o",
+      "src/compil/analyse_instruction/handle_args/get_name_label.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/handle_args/get_name_label.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/handle_args/get_name_label.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/compil/analyse_instruction/check_instruction.o",
+      "src/compil/analyse_instruction/check_instruction.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/check_instruction.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/compil/analyse_instruction/check_instruction.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/size_and_label/count_bytes.o",
+      "src/size_and_label/count_bytes.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/size_and_label/count_bytes.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/size_and_label/count_bytes.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/size_and_label/get_ind_label.o",
+      "src/size_and_label/get_ind_label.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/size_and_label/get_ind_label.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/size_and_label/get_ind_label.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/size_and_label/replace_labels.o",
+      "src/size_and_label/replace_labels.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/size_and_label/replace_labels.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/size_and_label/replace_labels.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/write_compiled/write_compiled.o",
+      "src/write_compiled/write_compiled.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/write_compiled/write_compiled.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/write_compiled/write_compiled.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/write_compiled/write_header.o",
+      "src/write_compiled/write_header.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/write_compiled/write_header.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/write_compiled/write_header.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/write_compiled/write_command.o",
+      "src/write_compiled/write_command.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/write_compiled/write_command.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/write_compiled/write_command.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/init/skip_comment.o",
+      "src/init/skip_comment.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/init/skip_comment.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/init/skip_comment.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/my_str_to_word_array.o",
+      "src/utils/my_str_to_word_array.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/my_str_to_word_array.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/my_str_to_word_array.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/count_word.o",
+      "src/utils/count_word.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/count_word.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/count_word.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/len_array.o",
+      "src/utils/len_array.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/len_array.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/len_array.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/free_array.o",
+      "src/utils/free_array.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/free_array.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/free_array.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/add_elem_to_array.o",
+      "src/utils/add_elem_to_array.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/add_elem_to_array.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/add_elem_to_array.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/my_strlen.o",
+      "src/utils/my_strlen.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/my_strlen.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/my_strlen.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/my_strdup.o",
+      "src/utils/my_strdup.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/my_strdup.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/my_strdup.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/my_strcmp.o",
+      "src/utils/my_strcmp.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/my_strcmp.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/my_strcmp.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/is_in.o",
+      "src/utils/is_in.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/is_in.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/is_in.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/easy_get_nb.o",
+      "src/utils/easy_get_nb.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/easy_get_nb.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/easy_get_nb.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/check_word.o",
+      "src/utils/check_word.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/check_word.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/check_word.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/is_empty_line.o",
+      "src/utils/is_empty_line.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/is_empty_line.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/is_empty_line.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/peek.o",
+      "src/utils/peek.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/peek.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/peek.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/swap_endian.o",
+      "src/utils/swap_endian.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/swap_endian.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/swap_endian.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/print_error.o",
+      "src/utils/print_error.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/utils/print_error.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/utils/print_error.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/main.o",
+      "src/main.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/asm",
+    "file": "/home/zetsumei/delivery/corewar/asm/src/main.c",
+    "output": "/home/zetsumei/delivery/corewar/asm/src/main.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/corewar.o",
+      "src/corewar.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/corewar.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/corewar.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/parsing.o",
+      "src/parsing.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/parsing.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/parsing.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/mini_getnbr.o",
+      "src/utils/mini_getnbr.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/utils/mini_getnbr.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/utils/mini_getnbr.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/my_strdup.o",
+      "src/utils/my_strdup.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/utils/my_strdup.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/utils/my_strdup.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/my_str_isnum.o",
+      "src/utils/my_str_isnum.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/utils/my_str_isnum.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/utils/my_str_isnum.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/my_strlen.o",
+      "src/utils/my_strlen.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/utils/my_strlen.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/utils/my_strlen.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/utils/my_strcmp.o",
+      "src/utils/my_strcmp.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/utils/my_strcmp.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/utils/my_strcmp.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/flags/parse_dump.o",
+      "src/flags/parse_dump.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/flags/parse_dump.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/flags/parse_dump.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/flags/parse_address.o",
+      "src/flags/parse_address.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/flags/parse_address.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/flags/parse_address.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/flags/parse_prog_name.o",
+      "src/flags/parse_prog_name.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/flags/parse_prog_name.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/flags/parse_prog_name.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/flags/parse_prog_number.o",
+      "src/flags/parse_prog_number.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/flags/parse_prog_number.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/flags/parse_prog_number.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/op.o",
+      "src/op.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/op.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/op.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-W",
+      "-Wall",
+      "-Wextra",
+      "-I./include",
+      "-c",
+      "-o",
+      "src/main.o",
+      "src/main.c"
+    ],
+    "directory": "/home/zetsumei/delivery/corewar/corewar",
+    "file": "/home/zetsumei/delivery/corewar/corewar/src/main.c",
+    "output": "/home/zetsumei/delivery/corewar/corewar/src/main.o"
+  }
+]

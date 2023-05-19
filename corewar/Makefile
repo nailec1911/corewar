@@ -18,7 +18,11 @@ SRC	=	corewar.c	\
 		flags/parse_address.c	\
 		flags/parse_prog_name.c	\
 		flags/parse_prog_number.c	\
-		op.c
+		op.c 						\
+		init_prog.c 				\
+		swap_endian.c 				\
+		load_programs.c 			\
+		memory_dump.c
 
 SRC_MAIN	=	src/main.c
 

@@ -37,9 +37,6 @@ int parse_address(corewar_t *corewar, char **argv, int index)
     corewar->nb_prog += 1;
     corewar->program[corewar->ind_prog].load_address =
     mini_getnbr(argv[index + 1]) % MEM_SIZE;
-    if (corewar->program[corewar->ind_prog].load_address <= 0 ||
-    corewar->program[corewar->ind_prog].load_address > MEM_SIZE - 1)
-        return ERROR;
     corewar->increment += 2;
     index += 2;
     if (argv[index] != NULL &&

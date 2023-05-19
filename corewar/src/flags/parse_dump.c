@@ -16,7 +16,7 @@ int parse_dump(corewar_t *corewar, char **argv, int index)
         return ERROR;
     if (!my_str_isnum(argv[index + 1]))
         return ERROR;
-    corewar->nb_cycles = mini_getnbr(argv[index + 1]);
+    corewar->nb_cycles_to_dump = mini_getnbr(argv[index + 1]);
     corewar->increment = 2;
     return SUCCESS;
 }
