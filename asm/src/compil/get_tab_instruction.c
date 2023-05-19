@@ -38,7 +38,6 @@ static int handle_line(asm_t *compiler, char *line)
     add_elem_to_array((char **)compiler->tab_instruction, (char *)new);
     if (!compiler->tab_instruction)
         return ERROR;
-    compiler->nb_instruction += 1;
     return SUCCESS;
 }
 
