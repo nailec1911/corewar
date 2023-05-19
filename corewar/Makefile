@@ -21,8 +21,7 @@ SRC	=	corewar.c	\
 		op.c 						\
 		init_prog.c 				\
 		swap_endian.c 				\
-		load_programs.c 			\
-		memory_dump.c
+		load_programs.c
 
 SRC_MAIN	=	src/main.c
 

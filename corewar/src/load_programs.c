@@ -12,7 +12,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-static bool is_valid_placement(uint8_t memory[MEM_SIZE], prog_t *prog)
+static bool is_valid_place(uint8_t memory[MEM_SIZE], prog_t *prog)
 {
     printf("entrypoint %d\n", prog->load_address);
     for (int i = 0; i < prog->header->prog_size; ++i) {
@@ -25,7 +25,7 @@ static bool is_valid_placement(uint8_t memory[MEM_SIZE], prog_t *prog)
 }
 
 static void
-load_program_at_specific_addr(prog_t *prog, uint8_t memory[MEM_SIZE], int addr)
+load_program_at_addr(prog_t *prog, uint8_t memory[MEM_SIZE], int addr)
 {
     for (int i = 0; i < prog->header->prog_size; ++i) {
         memory[(addr + i) % MEM_SIZE] = prog->program[i];
@@ -74,10 +74,10 @@ int load_programs(corewar_t *corewar)
         return ERROR;
     for (int i = 0; i < corewar->ind_prog; ++i) {
         prog_t prog = corewar->program[i];
-        if (prog.load_address != -1 && !is_valid_placement(corewar->memory, &prog))
+        if (prog.load_address != -1 && !is_valid_place(corewar->memory, &prog))
             return ERROR;
         if (prog.load_address != -1) {
-            load_program_at_specific_addr(&prog, corewar->memory, prog.load_address);
+            load_program_at_addr(&prog, corewar->memory, prog.load_address);
             nb_prog_to_place++;
         }
     }
