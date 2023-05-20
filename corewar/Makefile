@@ -21,8 +21,12 @@ SRC	=	corewar.c	\
 		op.c 						\
 		init_prog.c 				\
 		swap_endian.c 				\
-		load_programs.c
-
+		load_programs.c 			\
+		sort_program.c 				\
+		mempool_constructor.c 		\
+		memory_dump.c 				\
+		get_memory_pools.c
+	
 SRC_MAIN	=	src/main.c
 
 OBJ	=	$(addprefix $(SOURCE_DIR), $(SRC:.c=.o)) $(SRC_MAIN:.c=.o)

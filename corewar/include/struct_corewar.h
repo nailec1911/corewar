@@ -47,18 +47,23 @@
     } corewar_t;
 
     typedef struct memory_pool_s {
-        int8_t addr;
-        size_t size;
+        int addr;
+        int size;
     } memory_pool_t;
 
-    typedef  struct memory_pool_list_s {
-        memory_pool_t mempool[MEM_SIZE / 2];
-        int nbr_mempool;
-    } memory_pool_list_t;
+    typedef struct mempool_placement_s {
+        int mempool_idx;
+        int *array;
+    } mempool_placement_t;
 
     int init_prog(prog_t *prog);
     int swap_endian(int value, int nb_byte);
     int load_programs(corewar_t *corewar);
     void memory_dump(uint8_t memory[MEM_SIZE]);
+    void sort_program(prog_t **list, int len);
+    void mempool_contructor(memory_pool_t *mempool);
+    void get_pool_nbr(memory_pool_t mempool[MEM_SIZE],
+                memory_pool_t mempool_prog[MEM_SIZE],
+                            uint8_t memory[MEM_SIZE]);
 
 #endif /* !STRUCT_COREWAR_H_ */
