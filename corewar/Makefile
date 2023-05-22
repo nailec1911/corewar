@@ -25,8 +25,35 @@ SRC	=	corewar.c	\
 		sort_program.c 				\
 		mempool_constructor.c 		\
 		memory_dump.c 				\
-		get_memory_pools.c
-	
+		get_memory_pools.c 			\
+		place_program.c 			\
+		mempool_functions.c 		\
+		mempool_placement_constructor.c 	\
+		verif_space_left.c 					\
+		corewar_loop.c 						\
+		get_args.c 							\
+		get_args_size.c 					\
+		execute_instruction.c 				\
+		get_ind_value.c 					\
+		get_register_content.c 				\
+		peek_next_instruction.c 			\
+		instructions/live_instruction.c 	\
+		instructions/ld_instruction.c 	\
+		instructions/st_instruction.c 	\
+		instructions/add_instruction.c 	\
+		instructions/sub_instruction.c 	\
+		instructions/and_instruction.c 	\
+		instructions/or_instruction.c 	\
+		instructions/xor_instruction.c 	\
+		instructions/zjmp_instruction.c 	\
+		instructions/ldi_instruction.c 	\
+		instructions/sti_instruction.c 	\
+		instructions/fork_instruction.c 	\
+		instructions/lld_instruction.c 	\
+		instructions/lldi_instruction.c 	\
+		instructions/lfork_instruction.c 	\
+		instructions/aff_instruction.c
+
 SRC_MAIN	=	src/main.c
 
 OBJ	=	$(addprefix $(SOURCE_DIR), $(SRC:.c=.o)) $(SRC_MAIN:.c=.o)

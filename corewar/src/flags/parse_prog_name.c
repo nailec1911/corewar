@@ -14,6 +14,7 @@
 int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone)
 {
     corewar->program[corewar->ind_prog].prog_file = fopen(argv[index], "rb");
+    corewar->program[corewar->ind_prog].carry = 0;
     if (!corewar->program[corewar->ind_prog].prog_file)
         return ERROR;
     corewar->increment += 1;

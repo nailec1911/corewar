@@ -23,8 +23,12 @@ int corewar(char *argv[])
         if (corewar.program[i].header->magic != COREWAR_EXEC_MAGIC)
             return ERROR;
     }
-    for (int i = 0; i < MEM_SIZE; ++i)
+    for (int i = 0; i < MEM_SIZE; ++i) {
         corewar.memory[i] = VALID_SPACE;
+        corewar.owership[i] = VALID_SPACE;
+    }
     load_programs(&corewar);
+    memory_dump(corewar.memory, corewar.owership);
+    corewar_loop(&corewar);
     return SUCCESS;
 }

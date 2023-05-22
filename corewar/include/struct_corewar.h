@@ -11,8 +11,29 @@
     #include "op.h"
     #include <stdio.h>
     #include <stdint.h>
+    #include <stdbool.h>
 
     #define VALID_SPACE 0
+    #define REG_TYPE 0b01
+    #define DIR_TYPE 0b10
+    #define IND_TYPE 0b11
+    #define NO_ARGS 0b00
+
+    #define __REG_SIZE__ 1
+    #define __IND_SIZE__ 2
+    #define __DIR_SIZE__ 4
+
+    #define LIVE 0x1
+    #define ZJMP 0x9
+    #define FORK 0xc
+    #define LFORK 0xf
+    #define AFF 0x10
+
+    typedef struct args_array {
+        int nb_args;
+        int kind[MAX_ARGS_NUMBER];
+        int value[MAX_ARGS_NUMBER];
+    } args_array;
 
     typedef struct prog_s {
 
@@ -24,11 +45,25 @@
 
         char *program;
 
-        int registers[REG_NUMBER];
-        int pc;
-        int carry;
+        uint32_t registers[REG_NUMBER];
+        uint32_t pc;
+        uint32_t carry;
+        int coding_byte;
+        int cycles_left;
+        int cursor;
+        args_array args;
 
     } prog_t;
+
+    typedef struct memory_pool_s {
+        int addr;
+        int size;
+    } memory_pool_t;
+
+    typedef struct mempool_placement_s {
+        int mempool_idx;
+        int *array;
+    } mempool_placement_t;
 
     typedef struct corewar_s {
 
@@ -41,29 +76,64 @@
         prog_t *program;
 
         uint8_t memory[MEM_SIZE];
+        uint8_t owership[MEM_SIZE];
 
         int nb_live_counter;
+        memory_pool_t champion_pool[MEM_SIZE];
+
+        int current_cycle;
 
     } corewar_t;
-
-    typedef struct memory_pool_s {
-        int addr;
-        int size;
-    } memory_pool_t;
-
-    typedef struct mempool_placement_s {
-        int mempool_idx;
-        int *array;
-    } mempool_placement_t;
 
     int init_prog(prog_t *prog);
     int swap_endian(int value, int nb_byte);
     int load_programs(corewar_t *corewar);
-    void memory_dump(uint8_t memory[MEM_SIZE]);
+
+    void memory_dump(uint8_t memory[MEM_SIZE], uint8_t ownership[MEM_SIZE]);
+
     void sort_program(prog_t **list, int len);
     void mempool_contructor(memory_pool_t *mempool);
+
     void get_pool_nbr(memory_pool_t mempool[MEM_SIZE],
                 memory_pool_t mempool_prog[MEM_SIZE],
                             uint8_t memory[MEM_SIZE]);
+
+    int get_max_idx_mempool(memory_pool_t mempool[MEM_SIZE]);
+    int get_nb_mempool(memory_pool_t mempool[MEM_SIZE]);
+
+    void mempool_placement_constructor(mempool_placement_t *placement,
+                                            int nb_pool, int nb_prog);
+
+    void load_program_at_addr(corewar_t *corewar, int addr, prog_t *prog);
+    int get_pool_placement(corewar_t *corewar, memory_pool_t mempool[MEM_SIZE],
+                                                    mempool_placement_t tmp[]);
+
+    bool place_normally(corewar_t *corewar, memory_pool_t mempool[MEM_SIZE]);
+
+    int place_prog_with_laddr(corewar_t *corewar);
+
+    int place_program_with_pool_placement(corewar_t *corewar,
+                            mempool_placement_t tmp,
+                            memory_pool_t mempool[MEM_SIZE]);
+
+    int
+    use_pool_placement(corewar_t *corewar, mempool_placement_t tmp[],
+                                memory_pool_t mempool[MEM_SIZE]);
+
+    bool verif_space_left(corewar_t *corewar, memory_pool_t mempool[MEM_SIZE]);
+    void add_index_to_end(int array[], int value, int len);
+
+    int get_nb_prog_placement(int array[], int len);
+    bool is_valid_place(uint8_t memory[MEM_SIZE], prog_t *prog);
+
+    int corewar_loop(corewar_t *corewar);
+    int fetch(prog_t *prog, uint8_t memory[MEM_SIZE]);
+    int get_args_size(int type);
+    void peek_next_instruction(prog_t *prog);
+    void get_args(int *pos, uint8_t memory[MEM_SIZE], int size, int *args);
+    int get_register_content(prog_t *prog, int reg);
+    int get_near_ind_value(int ind, uint8_t mem[MEM_SIZE], int pc, int size);
+    int get_far_ind_value(int ind, uint8_t mem[MEM_SIZE], int pc, int size);
+    void execute_insutruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
 
 #endif /* !STRUCT_COREWAR_H_ */
