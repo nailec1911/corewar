@@ -12,6 +12,7 @@
 char *get_name_cor(const char *name);
 char *get_file(const char *name);
 int init_compil(asm_t *compiler, const char *path);
+int skip_header(asm_t *compiler);
 
 Test(get_name_cor_, null_str){
     char *name_src = NULL;
@@ -56,6 +57,7 @@ Test(init_compil_, init_worked){
     char *path = "test_init.s";
 
     cr_assert_eq(init_compil(&compiler, path), SUCCESS);
+    cr_assert_eq(skip_header(&compiler), SUCCESS);
     cr_assert_eq(compiler.header.magic, COREWAR_EXEC_MAGIC);
     cr_assert_str_eq(compiler.header.prog_name, "toto");
     cr_assert_str_eq(compiler.header.comment, "tata");
@@ -91,5 +93,6 @@ Test(init_compil_, wrong_header){
     asm_t compiler = {0};
     char *path = "wrong_header.s";
 
-    cr_assert_eq(init_compil(&compiler, path), ERROR);
+    cr_assert_eq(init_compil(&compiler, path), SUCCESS);
+    cr_assert_eq(skip_header(&compiler), ERROR);
 }

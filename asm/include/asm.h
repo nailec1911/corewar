@@ -37,7 +37,6 @@
 
     typedef struct asm_s {
         header_t header;
-        int fd_res;
         char *buf;
         char *name_cor;
         char *full_file_str;

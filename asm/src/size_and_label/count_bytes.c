@@ -53,6 +53,8 @@ int count_bytes(asm_t *compiler)
 {
     if (!compiler)
         return ERROR;
+    if (!compiler->tab_instruction)
+        return SUCCESS;
     for (int i = 0; compiler->tab_instruction[i]; i += 1) {
         if (add_byte_line(compiler, compiler->tab_instruction[i]) == ERROR)
             return ERROR;

@@ -25,15 +25,21 @@ static int get_fd_res(const char *name_res)
 
 int write_compiled(asm_t *compiler)
 {
-    if ((compiler->fd_res = get_fd_res(compiler->name_cor)) == FAILURE)
+    int fd = 0;
+
+    if ((fd = get_fd_res(compiler->name_cor)) == FAILURE)
         return ERROR;
-    if (write_header(compiler->fd_res, &compiler->header) == ERROR)
+    if (write_header(fd, &compiler->header) == ERROR)
         return ERROR;
+    if (!compiler->tab_instruction) {
+        close(fd);
+        return SUCCESS;
+    }
     for (int i = 0; compiler->tab_instruction[i]; i += 1) {
-        if (write_command(compiler->fd_res, compiler,
+        if (write_command(fd, compiler,
         compiler->tab_instruction[i]) == ERROR)
             return ERROR;
     }
-    close(compiler->fd_res);
+    close(fd);
     return SUCCESS;
 }
