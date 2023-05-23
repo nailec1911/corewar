@@ -31,11 +31,6 @@ int corewar(char *argv[])
         corewar.owership[i] = VALID_SPACE;
     }
     load_programs(&corewar);
-
-    for (int i = 0; i < corewar.ind_prog; ++i) {
-        printf("prog index : %d, prog id : %d\n", corewar.program[i].prog_number, corewar.program[i].prog_id);
-    }
-
     corewar_loop(&corewar);
     memory_dump(corewar.memory, corewar.owership);
     return SUCCESS;

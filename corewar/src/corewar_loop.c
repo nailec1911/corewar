@@ -53,12 +53,16 @@ bool vm_condition(corewar_t *corewar)
         memory_dump(corewar->memory, corewar->owership);
         return false;
     }
+    if (corewar->nb_prog <= 1)
+        return false;
     return true;
 }
 
 int corewar_loop(corewar_t *corewar)
 {
-    while (corewar->current_cycle < 1) {
+    corewar->current_cycle = 1;
+    corewar->nb_prog = corewar->ind_prog;
+    while (vm_condition(corewar)) {
         execute_programs(corewar, corewar->current_cycle);
         corewar->current_cycle++;
         kill_prog(corewar);
