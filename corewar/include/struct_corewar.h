@@ -41,6 +41,7 @@
 
         FILE *prog_file;
         int prog_number;
+        int prog_id;
 
         int load_address;
         header_t *header;

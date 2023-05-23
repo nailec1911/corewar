@@ -56,7 +56,7 @@ bool vm_condition(corewar_t *corewar)
 
 int corewar_loop(corewar_t *corewar)
 {
-    while (corewar->current_cycle < 10000000) {
+    while (corewar->current_cycle < 1) {
         execute_programs(corewar, corewar->current_cycle);
         corewar->current_cycle++;
     }

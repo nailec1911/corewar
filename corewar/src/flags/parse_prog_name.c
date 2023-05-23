@@ -19,7 +19,7 @@ int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone)
         return ERROR;
     corewar->increment += 1;
     if (alone) {
-        corewar->program[corewar->ind_prog].prog_number =
+        corewar->program[corewar->ind_prog].prog_id =
         corewar->nb_prog_number;
         corewar->nb_prog_number += 1;
     }

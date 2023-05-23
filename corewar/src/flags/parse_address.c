@@ -18,9 +18,9 @@ static int parse_prog_number_var(corewar_t *corewar, char **argv, int *index)
         return SUCCESS;
     if (argv[*index + 1] == NULL || !my_str_isnum(argv[*index + 1]))
         return ERROR;
-    corewar->program[corewar->ind_prog].prog_number =
+    corewar->program[corewar->ind_prog].prog_id =
     mini_getnbr(argv[*index + 1]);
-    if (corewar->program[corewar->ind_prog].prog_number <
+    if (corewar->program[corewar->ind_prog].prog_id <
     corewar->nb_prog_number)
         return ERROR;
     corewar->increment += 2;

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2023
 ** corewar
 ** File description:
-** parse_prog_number
+** parse_prog_id
 */
 
 #include <stdlib.h>
@@ -37,9 +37,9 @@ int parse_prog_number(corewar_t *corewar, char **argv, int index)
     sizeof(prog_t) * corewar->nb_prog + 1);
     corewar->program[corewar->ind_prog].load_address = -1;
     corewar->nb_prog += 1;
-    corewar->program[corewar->ind_prog].prog_number =
+    corewar->program[corewar->ind_prog].prog_id =
     mini_getnbr(argv[index + 1]);
-    if (corewar->program[corewar->ind_prog].prog_number <
+    if (corewar->program[corewar->ind_prog].prog_id <
     corewar->nb_prog_number)
         return ERROR;
     corewar->increment += 2;
