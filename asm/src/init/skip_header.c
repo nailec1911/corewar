@@ -26,5 +26,6 @@ int skip_header(asm_t *compiler)
         return ERROR;
     if (skip_free_space(compiler) == ERROR)
         return ERROR;
+    compiler->buf = compiler->full_file_str + compiler->cursor;
     return SUCCESS;
 }

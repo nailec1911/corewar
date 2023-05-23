@@ -54,12 +54,8 @@ int convert_asm(const char *path)
 
     if (init_compil(&compiler, path) != SUCCESS)
         return ERROR;
-    if (skip_header(&compiler) == ERROR) {
-        write_compiled(&compiler);
-        return ERROR;
-    }
-    compiler.buf = compiler.full_file_str + compiler.cursor;
-    if (parse_prog(&compiler) == ERROR
+    if (skip_header(&compiler) == ERROR
+    || parse_prog(&compiler) == ERROR
     || count_bytes(&compiler) == ERROR
     || replace_labels(&compiler) == ERROR
     || write_compiled(&compiler) == ERROR) {

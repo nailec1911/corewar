@@ -36,7 +36,7 @@ int skip_comment(asm_t *compiler)
         return ERROR;
     if ((offset = check_word
     (compiler->full_file_str, compiler->cursor, COMMENT_CMD_STRING)) < 0)
-        return ERROR;
+        return SUCCESS;
     compiler->cursor += offset;
     while (peek(compiler) == ' '
     || peek(compiler) == '\t')
