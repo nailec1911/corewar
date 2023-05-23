@@ -93,12 +93,12 @@ Test(skip_comment_, name_too_long){
         cr_assert_eq(compiler.header.comment[i], 'a');
 }
 
-Test(skip_comment_, no_comment){
+Test(skip_comment_, warning_comment){
     asm_t compiler = {0};
 
     compiler.full_file_str = ".namsssse \"toto\"\n";
-    compiler.len_file = 17;
-    cr_assert_eq(skip_comment(&compiler), ERROR);
+    compiler.len_file = 0;
+    cr_assert_eq(skip_comment(&compiler), SUCCESS);
     cr_assert_eq(compiler.cursor, 0);
 }
 
@@ -180,12 +180,12 @@ Test(skip_header_, name_fail){
     cr_assert_eq(compiler.cursor, 0);
 }
 
-Test(skip_header_, comment_fail){
+Test(skip_header_, comment_warning){
     asm_t compiler = {0};
 
     compiler.full_file_str = ".name \"toto\"\n.commdsdsent \"tata\"  \n";
     compiler.len_file = 36;
-    cr_assert_eq(skip_header(&compiler), ERROR);
+    cr_assert_eq(skip_header(&compiler), SUCCESS);
     cr_assert_eq(compiler.header.magic, COREWAR_EXEC_MAGIC);
     cr_assert_str_eq(compiler.header.prog_name, "toto");
     cr_assert_str_eq(compiler.header.comment, "\0");
