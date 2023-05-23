@@ -22,8 +22,11 @@ SRC	=	asm.c	\
 		compil/analyse_instruction/search_cmd.c	\
 		compil/analyse_instruction/handle_args/handle_args.c	\
 		compil/analyse_instruction/handle_args/add_arg.c	\
-		compil/analyse_instruction/handle_args/get_value_label.c	\
+		compil/analyse_instruction/handle_args/get_name_label.c	\
 		compil/analyse_instruction/check_instruction.c	\
+		size_and_label/count_bytes.c	\
+		size_and_label/get_ind_label.c	\
+		size_and_label/replace_labels.c	\
 		write_compiled/write_compiled.c	\
 		write_compiled/write_header.c	\
 		write_compiled/write_command.c	\

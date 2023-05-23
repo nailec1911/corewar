@@ -31,7 +31,5 @@ int init_compil(asm_t *compiler, const char *path)
         return ERROR;
     for (; compiler->full_file_str[compiler->len_file] != '\0';
     compiler->len_file += 1);
-    if (skip_header(compiler) == ERROR)
-        return ERROR;
     return SUCCESS;
 }
