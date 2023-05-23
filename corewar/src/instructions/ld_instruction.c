@@ -14,9 +14,9 @@ int ld_instruction(prog_t *prog, corewar_t *cw)
 {
     int value = (prog->args.kind[0] == DIR_TYPE) ? prog->args.value[0] : get_near_ind_value(prog->args.value[0], cw->memory, prog->pc, REG_SIZE);
 
-    printf("ld\n");
-    printf("value : %d ", value);
-    printf("r%d\n", prog->args.value[1]);
+    //printf("ld\n");
+    //printf("value : %d ", value);
+    //printf("r%d\n", prog->args.value[1]);
 
     if ((prog->registers[prog->args.value[1] - 1] = value) == 0)
         prog->carry = 1;

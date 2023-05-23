@@ -15,7 +15,7 @@
 int add_instruction(prog_t *prog, corewar_t *cw)
 {
     (void)cw;
-    printf("add\n");
+    //printf("add\n");
     for (int i = 0; i < 3; ++i)
         if (!is_valid_register(prog->args.value[i]))
             return FAILURE;
@@ -23,8 +23,8 @@ int add_instruction(prog_t *prog, corewar_t *cw)
     int value1 = get_register_content(prog, prog->args.value[0]);
     int value2 = get_register_content(prog, prog->args.value[1]);
 
-    printf("value1 %d, value2 %d\n", value1, value2);
-    printf("storage %d\n", prog->args.value[2]);
+    //printf("value1 %d, value2 %d\n", value1, value2);
+    //printf("storage %d\n", prog->args.value[2]);
 
     if ((prog->registers[prog->args.value[2] - 1] = value1 + value2) == 0)
         prog->carry = 1;

@@ -17,14 +17,19 @@ int live_instruction(prog_t *prog, corewar_t *cw)
 {
     (void)cw;
     (void)prog;
-    printf("live: %d\n", prog->pc);
-    printf("The player %d()is alive..\n", prog->args.value[0]);
+    //printf("live: %d\n", prog->pc);
+    char *name = NULL;
     for (int i = 0; i < cw->ind_prog; i += 1) {
-        if (cw->program[i].prog_id == prog->prog_id)
+        if (cw->program[i].prog_id == prog->prog_id) {
             cw->program[i].nb_cycle_left = cw->nb_cycle_to_die;
+            name = get_prog_name_by_id(cw, prog->args.value[0]);
+        }
     }
-    cw->count_nb_live += 1;
-    if (cw->count_nb_live >= NBR_LIVE)
-        cw->nb_cycle_to_die -= CYCLE_DELTA;
+    if (name) {
+        printf("The player %d(%s)is alive.\n", prog->args.value[0], name);
+        cw->count_nb_live += 1;
+        if (cw->count_nb_live >= NBR_LIVE)
+            cw->nb_cycle_to_die -= CYCLE_DELTA;
+    }
     return SUCCESS;
 }

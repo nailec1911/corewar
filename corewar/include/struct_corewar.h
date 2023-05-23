@@ -149,5 +149,7 @@
     void reset_args(args_array *args_array);
     char *get_prog_name(corewar_t *cw, int prog_player_id);
     void kill_prog(corewar_t *corewar);
+    char *get_prog_name_by_id(corewar_t *cw, int prog_id);
+    int get_last_id_alive(corewar_t *cw);
 
 #endif /* !STRUCT_COREWAR_H_ */

@@ -15,7 +15,7 @@
 int aff_instruction(prog_t *prog, corewar_t *cw)
 {
     (void)cw;
-    printf("aff\n");
+    //printf("aff\n");
     int value = get_register_content(prog, prog->args.value[0]);
     char c = value % 256;
     write(1, &c, 1);

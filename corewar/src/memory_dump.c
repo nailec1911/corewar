@@ -56,7 +56,7 @@ void memory_dump(uint8_t memory[MEM_SIZE], uint8_t ownership[MEM_SIZE])
     while (i < MEM_SIZE) {
         printf(F_COLOR "0x%x\t", i);
         for (int j = 0; j < 32; j++) {
-            if (i + j == 6119 || i + j == 6141) {
+            if (i + j % 6144) {
                 printf(YELLOW "%.2hhx ", memory[i + j]);
             } else {
                 display_colors(ownership[i + j], memory[i + j]);

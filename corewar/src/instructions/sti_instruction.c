@@ -24,7 +24,7 @@ static int get_sti_value(prog_t *prog, int kind, int value, uint8_t memory[MEM_S
 
 int sti_instruction(prog_t *prog, corewar_t *cw)
 {
-    printf("sti\n");
+    //printf("sti\n");
     int value = 0;
     int idx_1 = 0;
     int idx_2 = 0;
@@ -43,8 +43,8 @@ int sti_instruction(prog_t *prog, corewar_t *cw)
             = ((1 << 8) - 1) & value >> (24 - (i * 8));
     }
 
-    printf("value : %d ", value);
-    printf("address : %d\n", prog->pc + (offset % IDX_MOD) % MEM_SIZE);
+    //printf("value : %d ", value);
+    //printf("address : %d\n", prog->pc + (offset % IDX_MOD) % MEM_SIZE);
 
     return SUCCESS;
 }

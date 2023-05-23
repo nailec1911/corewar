@@ -15,7 +15,7 @@
 
 int fork_instruction(prog_t *prog, corewar_t *cw)
 {
-    printf("fork\n");
+    //printf("fork\n");
     prog_t *new_list = malloc(sizeof(prog_t) * (++cw->ind_prog));
     int prog_idx = prog->prog_number;
     if (!new_list)

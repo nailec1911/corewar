@@ -49,12 +49,16 @@ static void execute_programs(corewar_t *cw, int cycles)
 
 bool vm_condition(corewar_t *corewar)
 {
+    int idx = 0;
     if (corewar->current_cycle == corewar->nb_cycles_to_dump) {
         memory_dump(corewar->memory, corewar->owership);
         return false;
     }
-    if (corewar->nb_prog <= 1)
+    if (corewar->nb_prog <= 1) {
+        idx = get_last_id_alive(corewar);
+        printf("The player %d(%s) has won.\n", corewar->program[idx].prog_id, corewar->program[idx].header->prog_name);
         return false;
+    }
     return true;
 }
 
