@@ -20,6 +20,7 @@ SRC	=	corewar.c	\
 		flags/parse_prog_number.c	\
 		op.c 						\
 		init_prog.c 				\
+		kill_prog.c 				\
 		swap_endian.c 				\
 		load_programs.c 			\
 		sort_program.c 				\
