@@ -26,7 +26,6 @@ get_or_value(args_array args, int idx, prog_t *prog, uint8_t memory[MEM_SIZE])
 
 int or_instruction(prog_t *prog, corewar_t *cw)
 {
-    //printf("or\n");
     int value1 = get_or_value(prog->args, 0, prog, cw->memory);
     int value2 = get_or_value(prog->args, 1, prog, cw->memory);
 

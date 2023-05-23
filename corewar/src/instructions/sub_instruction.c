@@ -12,7 +12,6 @@
 
 int sub_instruction(prog_t *prog, corewar_t *cw)
 {
-    //printf("sub\n");
     (void)cw;
     for (int i = 0; i < 3; ++i)
         if (!is_valid_register(prog->args.value[i]))

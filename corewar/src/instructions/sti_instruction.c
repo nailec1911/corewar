@@ -12,7 +12,8 @@
 #include "struct_corewar.h"
 #include "macro_errors.h"
 
-static int get_sti_value(prog_t *prog, int kind, int value, uint8_t memory[MEM_SIZE])
+static int get_sti_value
+(prog_t *prog, int kind, int value, uint8_t memory[MEM_SIZE])
 {
     (void)memory;
     if (kind == REG_TYPE)
@@ -24,7 +25,6 @@ static int get_sti_value(prog_t *prog, int kind, int value, uint8_t memory[MEM_S
 
 int sti_instruction(prog_t *prog, corewar_t *cw)
 {
-    //printf("sti\n");
     int value = 0;
     int idx_1 = 0;
     int idx_2 = 0;
@@ -42,9 +42,5 @@ int sti_instruction(prog_t *prog, corewar_t *cw)
         cw->memory[(prog->pc + i + (offset % IDX_MOD)) % MEM_SIZE]
             = ((1 << 8) - 1) & value >> (24 - (i * 8));
     }
-
-    //printf("value : %d ", value);
-    //printf("address : %d\n", prog->pc + (offset % IDX_MOD) % MEM_SIZE);
-
     return SUCCESS;
 }

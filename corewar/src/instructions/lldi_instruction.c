@@ -23,7 +23,6 @@ static int get_lldi_value(prog_t *prog, int kind, int value)
 
 int lldi_instruction(prog_t *prog, corewar_t *cw)
 {
-    //printf("lldi\n");
     int value = 0;
     int idx_1 = get_lldi_value(prog, prog->args.kind[0], prog->args.value[0]);
     int idx_2 = get_lldi_value(prog, prog->args.kind[1], prog->args.value[1]);

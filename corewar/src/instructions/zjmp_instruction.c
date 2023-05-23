@@ -14,10 +14,8 @@
 
 int zjmp_instruction(prog_t *prog, corewar_t *cw)
 {
-    //printf("zjmp\n");
     (void)cw;
     if (prog->carry == 1) {
-        //printf("(%d + %d)\n", prog->pc, prog->args.value[0]);
         prog->pc += prog->args.value[0] % IDX_MOD;
         return ZJMP;
     }

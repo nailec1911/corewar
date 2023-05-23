@@ -6,8 +6,10 @@
 */
 
 #include <stdbool.h>
+#include <unistd.h>
 
 #include "op.h"
+#include "useful_tools.h"
 #include "struct_corewar.h"
 #include "macro_errors.h"
 
@@ -56,7 +58,12 @@ bool vm_condition(corewar_t *corewar)
     }
     if (corewar->nb_prog <= 1) {
         idx = get_last_id_alive(corewar);
-        printf("The player %d(%s) has won.\n", corewar->program[idx].prog_id, corewar->program[idx].header->prog_name);
+        write(STDOUT_FILENO, "The player ", 11);
+        my_put_nbr(corewar->program[idx].prog_id);
+        write(STDOUT_FILENO, "(", 1);
+        write(STDOUT_FILENO, corewar->program[idx].header->prog_name,
+        my_strlen(corewar->program[idx].header->prog_name));
+        write(STDOUT_FILENO, ")has won.\n", 10);
         return false;
     }
     return true;
