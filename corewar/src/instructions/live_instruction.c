@@ -19,5 +19,12 @@ int live_instruction(prog_t *prog, corewar_t *cw)
     (void)prog;
     printf("live: %d\n", prog->pc);
     printf("The player %d()is alive..\n", prog->args.value[0]);
+    for (int i = 0; i < cw->ind_prog; i += 1) {
+        if (cw->program[i].prog_id == prog->prog_id)
+            cw->program[i].nb_cycle_left = cw->nb_cycle_to_die;
+    }
+    cw->count_nb_live += 1;
+    if (cw->count_nb_live >= NBR_LIVE)
+        cw->nb_cycle_to_die -= CYCLE_DELTA;
     return SUCCESS;
 }

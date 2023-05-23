@@ -13,6 +13,8 @@
 
 int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone)
 {
+    corewar->program[corewar->ind_prog].nb_cycle_left = CYCLE_TO_DIE;
+    corewar->program[corewar->ind_prog].isdead = false;
     corewar->program[corewar->ind_prog].prog_file = fopen(argv[index], "rb");
     corewar->program[corewar->ind_prog].carry = 0;
     if (!corewar->program[corewar->ind_prog].prog_file)

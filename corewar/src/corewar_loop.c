@@ -33,6 +33,8 @@ static void execute_programs(corewar_t *cw, int cycles)
 {
     (void)cycles;
     for (int i = 0; i < cw->ind_prog; ++i) {
+        if (cw->program[i].isdead)
+            continue;
         if (cw->program[i].cycles_to_wait == -1) {
             set_cycles_to_wait(&cw->program[i],
             cw->memory[cw->program[i].pc % MEM_SIZE] - 1);
@@ -59,6 +61,7 @@ int corewar_loop(corewar_t *corewar)
     while (corewar->current_cycle < 1) {
         execute_programs(corewar, corewar->current_cycle);
         corewar->current_cycle++;
+        kill_prog(corewar);
     }
     return SUCCESS;
 }
