@@ -5,14 +5,19 @@
 ** live_instruction
 */
 
+#include <stdint.h>
 #include <unistd.h>
 
 #include "op.h"
 #include "struct_corewar.h"
 #include "macro_errors.h"
+#include "instructions.h"
 
-int live_instruction(prog_t *prog)
+int live_instruction(prog_t *prog, corewar_t *cw)
 {
-    printf("Player %d is alive ! \n", prog->args.value[0]);
+    (void)cw;
+    (void)prog;
+    printf("live: %d\n", prog->pc);
+    printf("The player %d()is alive..\n", prog->args.value[0]);
     return SUCCESS;
 }

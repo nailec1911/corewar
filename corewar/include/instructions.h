@@ -11,22 +11,22 @@
 #ifndef INSTRUCTION_H_
     #define INSTRUCTION_H_
 
-    void live_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void ld_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void st_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void add_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void sub_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void and_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void or_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void xor_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void zjmp_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void ldi_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void sti_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void fork_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void lld_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void lldi_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void lfork_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
-    void aff_instruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
+    int live_instruction(prog_t *prog, corewar_t *corewar);
+    int ld_instruction(prog_t *prog, corewar_t *corewar);
+    int st_instruction(prog_t *prog, corewar_t *corewar);
+    int add_instruction(prog_t *prog, corewar_t *corewar);
+    int sub_instruction(prog_t *prog, corewar_t *corewar);
+    int and_instruction(prog_t *prog, corewar_t *corewar);
+    int or_instruction(prog_t *prog, corewar_t *corewar);
+    int xor_instruction(prog_t *prog, corewar_t *corewar);
+    int zjmp_instruction(prog_t *prog, corewar_t *corewar);
+    int ldi_instruction(prog_t *prog, corewar_t *corewar);
+    int sti_instruction(prog_t *prog, corewar_t *corewar);
+    int fork_instruction(prog_t *prog, corewar_t *corewar);
+    int lld_instruction(prog_t *prog, corewar_t *corewar);
+    int lldi_instruction(prog_t *prog, corewar_t *corewar);
+    int lfork_instruction(prog_t *prog, corewar_t *corewar);
+    int aff_instruction(prog_t *prog, corewar_t *corewar);
 
 
 #endif /* INSTRUCTION_H_ */

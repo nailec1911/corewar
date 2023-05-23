@@ -12,9 +12,25 @@
 #include "macro_errors.h"
 #include "instructions.h"
 
-void ldi_instruction(prog_t *prog, uint8_t memory[MEM_SIZE])
+static int get_ldi_value(prog_t *prog, int kind, int value)
 {
-    (void)memory;
-    (void)prog;
-    return;
+    if (kind == REG_TYPE)
+        return get_register_content(prog, value);
+    if (kind == IND_TYPE)
+        return value;
+    return FAILURE;
+}
+
+int ldi_instruction(prog_t *prog, corewar_t *cw)
+{
+    printf("ldi\n");
+    int value = 0;
+    int idx_1 = get_ldi_value(prog, prog->args.kind[0], prog->args.value[0]);
+    int idx_2 = get_ldi_value(prog, prog->args.kind[1], prog->args.value[1]);
+    int addr = (idx_1 + idx_2);
+    value = get_near_ind_value(addr, cw->memory, prog->pc, IND_SIZE);
+
+    prog->registers[prog->args.value[2] - 1] = value;
+
+    return SUCCESS;
 }

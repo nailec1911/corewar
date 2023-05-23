@@ -37,6 +37,10 @@ SRC	=	corewar.c	\
 		get_ind_value.c 					\
 		get_register_content.c 				\
 		peek_next_instruction.c 			\
+		is_valid_register.c 				\
+		is_idx_instruction.c 				\
+		set_cycles_to_wait.c 				\
+		get_prog_name.c 					\
 		instructions/live_instruction.c 	\
 		instructions/ld_instruction.c 	\
 		instructions/st_instruction.c 	\

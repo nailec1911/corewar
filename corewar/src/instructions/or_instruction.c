@@ -10,8 +10,10 @@
 #include "op.h"
 #include "struct_corewar.h"
 #include "instructions.h"
+#include "macro_errors.h"
 
-static int get_or_value(args_array args, int idx, prog_t *prog, uint8_t memory[MEM_SIZE])
+static int
+get_or_value(args_array args, int idx, prog_t *prog, uint8_t memory[MEM_SIZE])
 {
     if (args.kind[idx] == REG_TYPE)
         return get_register_content(prog, prog->args.value[idx]);
@@ -22,10 +24,16 @@ static int get_or_value(args_array args, int idx, prog_t *prog, uint8_t memory[M
     return 0;
 }
 
-void or_instruction(prog_t *prog, uint8_t memory[MEM_SIZE])
+int or_instruction(prog_t *prog, corewar_t *cw)
 {
-    int value1 = get_or_value(prog->args, 0, prog, memory);
-    int value2 = get_or_value(prog->args, 1, prog, memory);
+    printf("or\n");
+    int value1 = get_or_value(prog->args, 0, prog, cw->memory);
+    int value2 = get_or_value(prog->args, 1, prog, cw->memory);
 
-    prog->registers[prog->args.value[2]] = value1 | value2;
+    if ((prog->registers[prog->args.value[2] - 1] = value1 | value2) == 0)
+        prog->carry = 1;
+    else
+        prog->carry = 0;
+
+    return SUCCESS;
 }

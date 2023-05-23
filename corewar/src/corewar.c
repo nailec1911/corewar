@@ -5,6 +5,9 @@
 ** asm
 */
 
+#include <stdint.h>
+#include <stdlib.h>
+
 #include "macro_errors.h"
 #include "op.h"
 #include "struct_corewar.h"
@@ -28,7 +31,7 @@ int corewar(char *argv[])
         corewar.owership[i] = VALID_SPACE;
     }
     load_programs(&corewar);
-    memory_dump(corewar.memory, corewar.owership);
     corewar_loop(&corewar);
+    memory_dump(corewar.memory, corewar.owership);
     return SUCCESS;
 }

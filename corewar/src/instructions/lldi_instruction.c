@@ -5,12 +5,32 @@
 ** lldi_instruction
 */
 
-#include "instructions.h"
-#include "op.h"
+#include <stdint.h>
 
-void lldi_instruction(prog_t *prog, uint8_t memory[MEM_SIZE])
+#include "op.h"
+#include "struct_corewar.h"
+#include "macro_errors.h"
+#include "instructions.h"
+
+static int get_lldi_value(prog_t *prog, int kind, int value)
 {
-    (void)prog;
-    (void)memory;
-    return;
+    if (kind == REG_TYPE)
+        return get_register_content(prog, value);
+    if (kind == IND_TYPE)
+        return value;
+    return FAILURE;
+}
+
+int lldi_instruction(prog_t *prog, corewar_t *cw)
+{
+    printf("lldi\n");
+    int value = 0;
+    int idx_1 = get_lldi_value(prog, prog->args.kind[0], prog->args.value[0]);
+    int idx_2 = get_lldi_value(prog, prog->args.kind[1], prog->args.value[1]);
+    int addr = (idx_1 + idx_2);
+    value = get_far_ind_value(addr, cw->memory, prog->pc, IND_SIZE);
+
+    prog->registers[prog->args.value[2] - 1] = value;
+
+    return SUCCESS;
 }

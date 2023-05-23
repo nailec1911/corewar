@@ -10,8 +10,9 @@
 #include "struct_corewar.h"
 #include "op.h"
 #include "instructions.h"
+#include "macro_errors.h"
 
-static void (*instructions[16])(prog_t *prog, uint8_t memory[MEM_SIZE]) = {
+static int (*instructions[16])(prog_t *prog, corewar_t *corewar) = {
     &live_instruction,
     &ld_instruction,
     &st_instruction,
@@ -30,11 +31,12 @@ static void (*instructions[16])(prog_t *prog, uint8_t memory[MEM_SIZE]) = {
     &aff_instruction,
 };
 
-void execute_insutruction(prog_t *prog, uint8_t memory[MEM_SIZE])
+int execute_insutruction(prog_t *prog, corewar_t *corewar)
 {
-    int op_code = memory[prog->pc % MEM_SIZE] - 1;
+    int op_code = corewar->memory[prog->pc % MEM_SIZE] - 1;
 
     if (op_code < 0 || op_code > 15)
-        return;
-    instructions[memory[prog->pc % MEM_SIZE] - 1](prog, memory);
+        return 0;
+
+    return instructions[op_code](prog, corewar);
 }

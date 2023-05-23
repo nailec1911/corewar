@@ -10,11 +10,18 @@
 #include "struct_corewar.h"
 #include "op.h"
 #include "instructions.h"
+#include "macro_errors.h"
 
-void zjmp_instruction(prog_t *prog, uint8_t memory[MEM_SIZE])
+int zjmp_instruction(prog_t *prog, corewar_t *cw)
 {
-    (void)memory;
+    printf("zjmp\n");
+    (void)cw;
     if (prog->carry == 1) {
+        printf("(%d + %d)\n", prog->pc, prog->args.value[0]);
         prog->pc += prog->args.value[0] % IDX_MOD;
+        printf("zjmp %d\n", prog->pc);
+        return ZJMP;
     }
+
+    return SUCCESS;
 }

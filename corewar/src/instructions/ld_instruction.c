@@ -8,16 +8,20 @@
 #include "instructions.h"
 #include "op.h"
 #include "struct_corewar.h"
+#include "macro_errors.h"
 
-void ld_instruction(prog_t *prog, uint8_t memory[MEM_SIZE])
+int ld_instruction(prog_t *prog, corewar_t *cw)
 {
+    int value = (prog->args.kind[0] == DIR_TYPE) ? prog->args.value[0] : get_near_ind_value(prog->args.value[0], cw->memory, prog->pc, REG_SIZE);
 
-    for (int i = 0; i < 4; ++i)
-        printf("kind : %d | value : %d\n", prog->args.kind[i], prog->args.value[i]);
+    printf("ld\n");
+    printf("value : %d ", value);
+    printf("r%d\n", prog->args.value[1]);
 
-    int value = (prog->args.kind[0] == REG_TYPE) ? prog->registers[prog->args.value[0]] : get_near_ind_value(prog->args.value[0], memory, prog->pc, REG_SIZE);
+    if ((prog->registers[prog->args.value[1] - 1] = value) == 0)
+        prog->carry = 1;
+    else
+        prog->carry = 0;
 
-    printf("value to ld %d\n", value);
-
-    prog->registers[prog->args.value[1]] = value;
+    return SUCCESS;
 }

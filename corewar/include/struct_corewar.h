@@ -29,6 +29,8 @@
     #define LFORK 0xf
     #define AFF 0x10
 
+    #define WAIT 50
+
     typedef struct args_array {
         int nb_args;
         int kind[MAX_ARGS_NUMBER];
@@ -45,11 +47,11 @@
 
         char *program;
 
-        uint32_t registers[REG_NUMBER];
+        int32_t registers[REG_NUMBER];
         uint32_t pc;
         uint32_t carry;
         int coding_byte;
-        int cycles_left;
+        int cycles_to_wait;
         int cursor;
         args_array args;
 
@@ -131,9 +133,14 @@
     int get_args_size(int type);
     void peek_next_instruction(prog_t *prog);
     void get_args(int *pos, uint8_t memory[MEM_SIZE], int size, int *args);
+    bool is_valid_register(int reg);
     int get_register_content(prog_t *prog, int reg);
     int get_near_ind_value(int ind, uint8_t mem[MEM_SIZE], int pc, int size);
     int get_far_ind_value(int ind, uint8_t mem[MEM_SIZE], int pc, int size);
-    void execute_insutruction(prog_t *prog, uint8_t memory[MEM_SIZE]);
+    int execute_insutruction(prog_t *prog, corewar_t *corewar);
+    bool is_idx_instruction(int op_code);
+    int set_cycles_to_wait(prog_t *prog, int op_code);
+    void reset_args(args_array *args_array);
+    char *get_prog_name(corewar_t *cw, int prog_player_id);
 
 #endif /* !STRUCT_COREWAR_H_ */

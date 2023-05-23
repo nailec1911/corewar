@@ -11,7 +11,7 @@
 #include "struct_corewar.h"
 #include "macro_errors.h"
 
-static void reset_args(args_array *args_array)
+void reset_args(args_array *args_array)
 {
     args_array->nb_args = 0;
     for (int i = 0; i < MAX_ARGS_NUMBER; ++i) {
@@ -20,21 +20,45 @@ static void reset_args(args_array *args_array)
     }
 }
 
+static void execute_program(corewar_t *cw, int idx)
+{
+    reset_args(&cw->program[idx].args);
+    fetch(&cw->program[idx], cw->memory);
+    if (execute_insutruction(&cw->program[idx], cw) != ZJMP)
+        peek_next_instruction(&cw->program[idx]);
+    cw->program[idx].cycles_to_wait = -1;
+}
+
+static void execute_programs(corewar_t *cw, int cycles)
+{
+    (void)cycles;
+    for (int i = 0; i < cw->ind_prog; ++i) {
+        if (cw->program[i].cycles_to_wait == -1) {
+            set_cycles_to_wait(&cw->program[i],
+            cw->memory[cw->program[i].pc % MEM_SIZE] - 1);
+            continue;
+        }
+        if (cw->program[i].cycles_to_wait == 0)
+            execute_program(cw, i);
+        else
+            cw->program[i].cycles_to_wait--;
+    }
+}
+
+bool vm_condition(corewar_t *corewar)
+{
+    if (corewar->current_cycle == corewar->nb_cycles_to_dump) {
+        memory_dump(corewar->memory, corewar->owership);
+        return false;
+    }
+    return true;
+}
+
 int corewar_loop(corewar_t *corewar)
 {
-    int x = 0;
-    while (x < 30) {
-        for (int i = 0; i < corewar->ind_prog; ++i) {
-            reset_args(&corewar->program[i].args);
-            fetch(&corewar->program[i], corewar->memory);
-            execute_insutruction(&corewar->program[i], corewar->memory);
-            peek_next_instruction(&corewar->program[i]);
-        }
-        x++;
-    }
-    printf("\n\n--------------------\n");
-    for (int i = 0; i < 16; ++i) {
-        printf("r%d : %d\n", i, corewar->program[0].registers[i]);
+    while (corewar->current_cycle < 10000000) {
+        execute_programs(corewar, corewar->current_cycle);
+        corewar->current_cycle++;
     }
     return SUCCESS;
 }

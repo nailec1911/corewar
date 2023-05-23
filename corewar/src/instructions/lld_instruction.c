@@ -7,10 +7,18 @@
 
 #include "instructions.h"
 #include "op.h"
+#include "macro_errors.h"
+#include "struct_corewar.h"
 
-void lld_instruction(prog_t *prog, uint8_t memory[MEM_SIZE])
+int lld_instruction(prog_t *prog, corewar_t *cw)
 {
-    (void)prog;
-    (void)memory;
-    return;
+    printf("lld\n");
+    int value = (prog->args.kind[0] == DIR_TYPE) ? prog->args.value[0] : get_far_ind_value(prog->args.value[0], cw->memory, prog->pc, REG_SIZE);
+
+    if ((prog->registers[prog->args.value[1] - 1] = value) == 0)
+        prog->carry = 1;
+    else
+        prog->carry = 0;
+
+    return SUCCESS;
 }

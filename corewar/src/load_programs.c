@@ -66,8 +66,10 @@ int load_programs(corewar_t *corewar)
     if (!corewar)
         return ERROR;
     sort_program(&corewar->program, corewar->ind_prog);
-    for (int i = 0; i < corewar->ind_prog; ++i)
+    for (int i = 0; i < corewar->ind_prog; ++i) {
         corewar->program[i].prog_number = i;
+        corewar->program[i].registers[0] = 50;
+    }
     if (place_prog_with_laddr(corewar) != SUCCESS)
         return ERROR;
 

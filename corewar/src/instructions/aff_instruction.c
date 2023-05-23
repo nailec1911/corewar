@@ -5,11 +5,19 @@
 ** aff_instruction
 */
 
+#include <unistd.h>
+
 #include "instructions.h"
 #include "op.h"
+#include "macro_errors.h"
+#include "struct_corewar.h"
 
-void aff_instruction(prog_t *prog, uint8_t memory[MEM_SIZE])
+int aff_instruction(prog_t *prog, corewar_t *cw)
 {
-    (void)prog;
-    (void)memory;
+    (void)cw;
+    printf("aff\n");
+    int value = get_register_content(prog, prog->args.value[0]);
+    char c = value % 256;
+    write(1, &c, 1);
+    return SUCCESS;
 }

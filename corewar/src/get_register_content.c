@@ -14,5 +14,5 @@ int get_register_content(prog_t *prog, int reg)
     if (!prog)
         return ERROR;
 
-    return prog->registers[reg];
+    return prog->registers[reg - 1];
 }
