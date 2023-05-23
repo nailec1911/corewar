@@ -9,6 +9,8 @@ SOURCE_DIR	=	src/
 
 SRC	=	corewar.c	\
 		parsing.c	\
+		utils/my_putchar.c \
+		utils/my_put_nbr.c \
 		utils/mini_getnbr.c	\
 		utils/my_strdup.c	\
 		utils/my_str_isnum.c	\
