@@ -44,6 +44,8 @@ int replace_labels(asm_t *compiler)
 
     if (!compiler)
         return ERROR;
+    if (!compiler->tab_instruction)
+        return SUCCESS;
     for (int i = 0; compiler->tab_instruction[i]; i += 1) {
         if (replace_in_line(compiler->labels, compiler->tab_instruction[i], &pc)
         == ERROR)

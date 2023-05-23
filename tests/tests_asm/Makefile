@@ -36,6 +36,7 @@ SRC	=	asm.c	\
 		utils/my_strlen.c	\
 		utils/my_strdup.c	\
 		utils/my_strcmp.c	\
+		utils/is_in.c	\
 		utils/easy_get_nb.c	\
 		utils/check_word.c	\
 		utils/is_empty_line.c	\
