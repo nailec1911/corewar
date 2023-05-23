@@ -26,9 +26,11 @@ static int check_for_index(instruction_t *line, int ind_arg)
     if (!line)
         return ERROR;
     code = line->op_type.code;
-    if (code != 9 && code != 10 && code != 11 && code != 12 && code != 15)
+    if (code != 9 && code != 10 && code != 11
+    && code != 12 && code != 14 && code != 15)
         return SUCCESS;
-    if (code == 10 && ind_arg >= 2 && line->args[ind_arg].type == T_REG)
+    if ((code == 10 || code == 14) &&
+    (ind_arg >= 2 || line->args[ind_arg].type == T_REG))
         return SUCCESS;
     if (code == 11 && (ind_arg == 0 || line->args[ind_arg].type == T_REG))
         return SUCCESS;
