@@ -42,6 +42,9 @@
         FILE *prog_file;
         int prog_number;
         int prog_id;
+        int nb_cycle_left;
+
+        bool isdead;
 
         int load_address;
         header_t *header;
@@ -71,6 +74,8 @@
     typedef struct corewar_s {
 
         int nb_cycles_to_dump;
+        int nb_cycle_to_die;
+        int count_nb_live;
 
         int nb_prog;
         int increment;
@@ -143,5 +148,6 @@
     int set_cycles_to_wait(prog_t *prog, int op_code);
     void reset_args(args_array *args_array);
     char *get_prog_name(corewar_t *cw, int prog_player_id);
+    void kill_prog(corewar_t *corewar);
 
 #endif /* !STRUCT_COREWAR_H_ */
