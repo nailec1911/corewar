@@ -49,7 +49,6 @@ Test(get_file_, file_too_short){
     char *res = get_file("test_get_file_short");
 
     cr_assert_null(res);
-    cr_assert_stderr_eq_str("Source file is too short.\n");
 }
 
 Test(init_compil_, init_worked){

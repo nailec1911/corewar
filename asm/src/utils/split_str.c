@@ -29,7 +29,6 @@ static char *skip_space(char *str, char *separator)
 static char *skip_content(char *str, char *separator)
 {
     int len = 0;
-
     while (!is_separator(str[len], separator))
         len += 1;
     str[len] = '\0';

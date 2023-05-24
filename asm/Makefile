@@ -28,7 +28,7 @@ SRC	=	asm.c	\
 		write_compiled/write_compiled.c	\
 		write_compiled/write_header.c	\
 		write_compiled/write_command.c	\
-		utils/split_line.c	\
+		utils/split_str.c	\
 		utils/len_array.c	\
 		utils/add_elem_to_array.c	\
 		utils/my_strlen.c	\
