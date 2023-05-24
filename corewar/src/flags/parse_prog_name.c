@@ -11,6 +11,16 @@
 #include "useful_tools.h"
 #include "macro_errors.h"
 
+static int get_max_prog_id(corewar_t *cw)
+{
+    int max = 0;
+    for (int i = 0; i < cw->ind_prog; ++i) {
+        if (cw->program[i].prog_id > max)
+            max = cw->program[i].prog_id;
+    }
+    return max;
+}
+
 int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone)
 {
     corewar->program[corewar->ind_prog].nb_cycle_left = CYCLE_TO_DIE;
@@ -22,7 +32,7 @@ int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone)
     corewar->increment += 1;
     if (alone) {
         corewar->program[corewar->ind_prog].prog_id =
-        corewar->nb_prog_number;
+            get_max_prog_id(corewar) + 1;
         corewar->nb_prog_number += 1;
     }
     corewar->ind_prog += 1;
