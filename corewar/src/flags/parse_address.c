@@ -11,6 +11,7 @@
 #include "struct_corewar.h"
 #include "op.h"
 int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone);
+bool is_same_id(corewar_t *corewar, int id);
 
 static int parse_prog_number_var
 (corewar_t *corewar, char **argv, int *index, bool *alone)
@@ -22,8 +23,7 @@ static int parse_prog_number_var
         return ERROR;
     corewar->program[corewar->ind_prog].prog_id =
     mini_getnbr(argv[*index + 1]);
-    if (corewar->program[corewar->ind_prog].prog_id <
-    corewar->nb_prog_number)
+    if (is_same_id(corewar, corewar->program[corewar->ind_prog].prog_id))
         return ERROR;
     corewar->increment += 2;
     *index += 2;

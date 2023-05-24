@@ -29,6 +29,14 @@ static int parse_address_var(corewar_t *corewar, char **argv, int *index)
     return SUCCESS;
 }
 
+bool is_same_id(corewar_t *corewar, int id)
+{
+    for (int i = 0; i < corewar->ind_prog; i += 1)
+        if (corewar->program[i].prog_id == id)
+            return true;
+    return false;
+}
+
 int parse_prog_number(corewar_t *corewar, char **argv, int index)
 {
     if (argv[index + 1] == NULL || !my_str_isnum(argv[index + 1]))
@@ -39,6 +47,8 @@ int parse_prog_number(corewar_t *corewar, char **argv, int index)
     corewar->nb_prog += 1;
     corewar->program[corewar->ind_prog].prog_id =
     mini_getnbr(argv[index + 1]);
+    if (is_same_id(corewar, corewar->program[corewar->ind_prog].prog_id))
+        return ERROR;
     corewar->increment += 2;
     index += 2;
     if (argv[index] != NULL &&
