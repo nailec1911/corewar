@@ -9,7 +9,7 @@
 #include "my_utils.h"
 #include "asm.h"
 #include "macro_errors.h"
-#include "compil.h"
+#include "labels.h"
 
 int declare_label(asm_t *compiler, char *name)
 {
@@ -22,7 +22,7 @@ int declare_label(asm_t *compiler, char *name)
     new = malloc(sizeof(label_t));
     if (!new)
         return ERROR;
-    new->name = my_strdup(name);
+    new->name = name;
     if (!new->name)
         return ERROR;
     new->index_decla = compiler->header.prog_size;

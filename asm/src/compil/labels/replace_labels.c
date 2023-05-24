@@ -6,7 +6,7 @@
 */
 
 #include "asm.h"
-#include "size_and_label.h"
+#include "labels.h"
 #include "macro_errors.h"
 
 static int replace_label_value(label_t **labels, args_t *arg, int pc)

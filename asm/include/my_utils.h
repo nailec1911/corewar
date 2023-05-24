@@ -11,7 +11,6 @@
     #include <stdbool.h>
 
     int my_strlen(char const *const str);
-    char *my_strdup(char const *const str);
     int my_strcmp(char *src, char *dest);
     int easy_get_nb(char const *str);
     bool is_in(char c, char *str);

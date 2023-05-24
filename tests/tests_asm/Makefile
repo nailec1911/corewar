@@ -7,7 +7,7 @@
 
 SOURCE_DIR	=	../../asm/src/
 
-SRC	=	asm.c	\
+SRC	=		asm.c	\
 		op.c	\
 		init/init_compil.c	\
 		init/get_file.c	\
@@ -15,22 +15,21 @@ SRC	=	asm.c	\
 		init/skip_free_space.c	\
 		init/skip_name.c	\
 		init/get_name_cor.c	\
+		init/skip_comment.c	\
 		compil/parse_prog.c \
 		compil/get_tab_instruction.c	\
-		compil/analyse_instruction/analyse_instruction.c	\
-		compil/analyse_instruction/is_label.c	\
-		compil/analyse_instruction/search_cmd.c	\
-		compil/analyse_instruction/handle_args/handle_args.c	\
-		compil/analyse_instruction/handle_args/add_arg.c	\
-		compil/analyse_instruction/handle_args/get_name_label.c	\
-		compil/analyse_instruction/check_instruction.c	\
-		size_and_label/count_bytes.c	\
-		size_and_label/get_ind_label.c	\
-		size_and_label/replace_labels.c	\
+		compil/analyse_line/analyse_line.c	\
+		compil/analyse_line/search_cmd.c	\
+		compil/analyse_line/count_byte_instruction.c	\
+		compil/analyse_line/handle_args/handle_args.c	\
+		compil/analyse_line/handle_args/get_arg.c	\
+		compil/analyse_line/check_instruction.c	\
+		compil/labels/declare_label.c	\
+		compil/labels/get_ind_label.c	\
+		compil/labels/replace_labels.c	\
 		write_compiled/write_compiled.c	\
 		write_compiled/write_header.c	\
 		write_compiled/write_command.c	\
-		init/skip_comment.c	\
 		utils/my_str_to_word_array.c	\
 		utils/count_word.c	\
 		utils/len_array.c	\

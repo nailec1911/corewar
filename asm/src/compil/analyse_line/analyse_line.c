@@ -2,15 +2,15 @@
 ** EPITECH PROJECT, 2023
 ** corewar
 ** File description:
-** analyse_instruction
+** analyse_line
 */
 
 #include <stddef.h>
 #include "macro_errors.h"
 #include "asm.h"
-#include "create_instruction.h"
 #include "my_utils.h"
 #include "compil.h"
+#include "labels.h"
 
 static bool is_correct_label(char *name)
 {
@@ -36,7 +36,7 @@ static int set_info_cmd(asm_t *compiler, instruction_t *line, char **splited)
     return SUCCESS;
 }
 
-int analyse_instruction(asm_t *compiler, instruction_t *line)
+int analyse_line(asm_t *compiler, instruction_t *line)
 {
     char **splited = NULL;
     char sep[4] = {' ', '\t', SEPARATOR_CHAR, '\0'};
@@ -56,6 +56,5 @@ int analyse_instruction(asm_t *compiler, instruction_t *line)
         return ERROR;
     if (handle_args(compiler, line, splited + label + 1) == ERROR)
         return ERROR;
-    free_array(splited);
     return SUCCESS;
 }

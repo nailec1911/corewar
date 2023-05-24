@@ -7,8 +7,8 @@
 
 #include <stddef.h>
 #include "my_utils.h"
-#include "create_instruction.h"
 #include "macro_errors.h"
+#include "op.h"
 
 op_t search_cmd(char *name)
 {

@@ -12,10 +12,9 @@
 
     int parse_prog(asm_t *compiler);
     int get_tab_instruction(asm_t *compiler);
-    int analyse_instruction(asm_t *compiler, instruction_t *line);
-    int check_instruction(asm_t *compiler, instruction_t *line);
-    int count_byte_instruction(asm_t *compiler, instruction_t *line);
-    int declare_label(asm_t *compiler, char *name);
-    int get_ind_label(label_t **labels, char *name);
+    int analyse_line(asm_t *compiler, instruction_t *line);
+    op_t search_cmd(char *name);
+    int handle_args(asm_t *compiler, instruction_t *line, char **splited);
+    int get_arg(asm_t *compiler, instruction_t *line, char *param);
 
 #endif /* !COMPIL_H_ */

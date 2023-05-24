@@ -2,16 +2,16 @@
 ** EPITECH PROJECT, 2023
 ** corewar
 ** File description:
-** size_and_label
+** label
 */
 
-#ifndef SIZE_AND_LABEL_H_
-    #define SIZE_AND_LABEL_H_
+#ifndef LABEL_H_
+    #define LABEL_H_
 
     #include "asm.h"
 
-    int count_bytes(asm_t *compiler);
     int get_ind_label(label_t **labels, char *name);
     int replace_labels(asm_t *compiler);
+    int declare_label(asm_t *compiler, char *name);
 
-#endif /* !SIZE_AND_LABEL_H_ */
+#endif /* !LABEL_H_ */

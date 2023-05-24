@@ -31,7 +31,7 @@ static int handle_line(asm_t *compiler, char *line)
     new = malloc(sizeof(instruction_t));
     *new = (instruction_t){0};
     remove_comment(line);
-    new->line = my_strdup(line);
+    new->line = line;
     if (!new)
         return ERROR;
     compiler->tab_instruction = (instruction_t **)
@@ -61,6 +61,6 @@ int get_tab_instruction(asm_t *compiler)
         return ERROR;
     if (fill_tab_instruction(compiler, tab_line) == ERROR)
         return ERROR;
-    free_array(tab_line);
+    free(tab_line);
     return SUCCESS;
 }

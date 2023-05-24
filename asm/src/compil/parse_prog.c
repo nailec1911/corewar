@@ -8,17 +8,7 @@
 #include "macro_errors.h"
 #include "asm.h"
 #include "compil.h"
-
-static int analyse_line(asm_t *compiler, instruction_t *line)
-{
-    if (analyse_instruction(compiler, line) == ERROR)
-        return ERROR;
-    if (check_instruction(compiler, line) == ERROR)
-        return ERROR;
-    if (count_byte_instruction(compiler, line) == ERROR)
-        return ERROR;
-    return SUCCESS;
-}
+#include "labels.h"
 
 int parse_prog(asm_t *compiler)
 {
@@ -32,5 +22,7 @@ int parse_prog(asm_t *compiler)
         if (analyse_line(compiler, compiler->tab_instruction[i]) == ERROR)
             return ERROR;
     }
+    if (replace_labels(compiler) == ERROR)
+        return ERROR;
     return SUCCESS;
 }

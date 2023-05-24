@@ -28,7 +28,6 @@
 
     typedef struct instruction_s {
         char *line;
-        // char *label;
         op_t op_type;
         uint8_t coding_byte;
         args_t args[MAX_ARGS_NUMBER];
