@@ -29,10 +29,7 @@ SRC	=	asm.c	\
 		write_compiled/write_header.c	\
 		write_compiled/write_command.c	\
 		utils/split_line.c	\
-		utils/my_str_to_word_array.c	\
-		utils/count_word.c	\
 		utils/len_array.c	\
-		utils/free_array.c	\
 		utils/add_elem_to_array.c	\
 		utils/my_strlen.c	\
 		utils/my_strcmp.c	\
@@ -41,8 +38,7 @@ SRC	=	asm.c	\
 		utils/check_word.c	\
 		utils/is_empty_line.c	\
 		utils/peek.c	\
-		utils/swap_endian.c	\
-		utils/print_error.c
+		utils/swap_endian.c
 
 SRC_MAIN	=	src/main.c	\
 

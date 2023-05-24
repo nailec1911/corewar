@@ -12,22 +12,12 @@
 #include "compil.h"
 #include "write_compiled.h"
 
-static void free_tab_instruction(instruction_t **tab)
+static void free_tab(char **tab)
 {
     for (int i = 0; tab[i]; i += 1) {
-        if (tab[i]->line)
-            free(tab[i]->line);
         free(tab[i]);
     }
     free(tab);
-}
-
-static void free_labels(label_t **labels)
-{
-    for (int i = 0; labels[i]; i += 1) {
-        free(labels[i]);
-    }
-    free(labels);
 }
 
 static void destroy_struct(asm_t *compiler)
@@ -37,9 +27,9 @@ static void destroy_struct(asm_t *compiler)
     if (compiler->name_cor)
         free(compiler->name_cor);
     if (compiler->tab_instruction)
-        free_tab_instruction(compiler->tab_instruction);
+        free_tab((char **)compiler->tab_instruction);
     if (compiler->labels)
-        free_labels(compiler->labels);
+        free_tab((char **)compiler->labels);
 }
 
 int convert_asm(const char *path)
