@@ -38,13 +38,14 @@ static int set_info_cmd(asm_t *compiler, instruction_t *line, char **splited)
 
 int analyse_line(asm_t *compiler, instruction_t *line)
 {
-    char **splited = NULL;
+    char *splited[MAX_ARGS_NUMBER + 1] = {0};
     char sep[4] = {' ', '\t', SEPARATOR_CHAR, '\0'};
     int label = 0;
 
-    if (!compiler)
+    if (!compiler || !line)
         return ERROR;
-    splited = my_str_to_word_array(line->line, sep);
+    if (split_str(splited, line->line, sep, MAX_ARGS_NUMBER + 1) == ERROR)
+        return ERROR;
     if (is_correct_label(splited[0])) {
         if (declare_label(compiler, splited[0]) == ERROR)
             return ERROR;
