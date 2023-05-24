@@ -12,10 +12,12 @@
 #include "op.h"
 int parse_prog_name(corewar_t *corewar, char **argv, int index, bool alone);
 
-static int parse_prog_number_var(corewar_t *corewar, char **argv, int *index)
+static int parse_prog_number_var
+(corewar_t *corewar, char **argv, int *index, bool *alone)
 {
     if (!my_strcmp(argv[*index], "-n"))
         return SUCCESS;
+    *alone = false;
     if (argv[*index + 1] == NULL || !my_str_isnum(argv[*index + 1]))
         return ERROR;
     corewar->program[corewar->ind_prog].prog_id =
@@ -30,6 +32,8 @@ static int parse_prog_number_var(corewar_t *corewar, char **argv, int *index)
 
 int parse_address(corewar_t *corewar, char **argv, int index)
 {
+    bool alone = true;
+
     if (argv[index + 1] == NULL || !my_str_isnum(argv[index + 1]))
         return ERROR;
     corewar->program = realloc(corewar->program,
@@ -40,10 +44,10 @@ int parse_address(corewar_t *corewar, char **argv, int index)
     corewar->increment += 2;
     index += 2;
     if (argv[index] != NULL &&
-    parse_prog_number_var(corewar, argv, &index) == ERROR)
+    parse_prog_number_var(corewar, argv, &index, &alone) == ERROR)
         return ERROR;
     if (argv[index] == NULL ||
-    parse_prog_name(corewar, argv, index, false) == ERROR)
+    parse_prog_name(corewar, argv, index, alone) == ERROR)
         return ERROR;
     return SUCCESS;
 }
