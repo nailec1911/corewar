@@ -72,12 +72,13 @@ bool vm_condition(corewar_t *corewar)
 
 int corewar_loop(corewar_t *corewar)
 {
-    corewar->current_cycle = 1;
+    corewar->current_cycle = 0;
     corewar->nb_prog = corewar->ind_prog;
     while (vm_condition(corewar)) {
         execute_programs(corewar, corewar->current_cycle);
         corewar->current_cycle++;
         kill_prog(corewar);
     }
+
     return SUCCESS;
 }

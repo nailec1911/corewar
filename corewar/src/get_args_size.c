@@ -10,6 +10,8 @@
 
 int get_args_size(int type)
 {
+    if (type & IDX_TYPE)
+        return __IND_SIZE__;
     switch (type) {
         case (REG_TYPE):
             return __REG_SIZE__;

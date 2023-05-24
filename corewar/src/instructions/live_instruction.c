@@ -18,7 +18,7 @@ int live_instruction(prog_t *prog, corewar_t *cw)
 {
     char *name = NULL;
     for (int i = 0; i < cw->ind_prog; i += 1) {
-        if (cw->program[i].prog_id == prog->prog_id) {
+        if (cw->program[i].prog_id == prog->args.value[0]) {
             cw->program[i].nb_cycle_left = cw->nb_cycle_to_die;
             name = get_prog_name_by_id(cw, prog->args.value[0]);
         }
@@ -30,8 +30,10 @@ int live_instruction(prog_t *prog, corewar_t *cw)
         write(STDOUT_FILENO, name, my_strlen(name));
         write(STDOUT_FILENO, ")is alive.\n", 11);
         cw->count_nb_live += 1;
-        if (cw->count_nb_live >= NBR_LIVE)
+        if (cw->count_nb_live >= NBR_LIVE) {
             cw->nb_cycle_to_die -= CYCLE_DELTA;
+            cw->count_nb_live = 0;
+        }
     }
     return SUCCESS;
 }

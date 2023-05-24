@@ -14,10 +14,13 @@
     #include <stdbool.h>
 
     #define VALID_SPACE 0
-    #define REG_TYPE 0b01
-    #define DIR_TYPE 0b10
-    #define IND_TYPE 0b11
-    #define NO_ARGS 0b00
+    #define REG_TYPE 0b001
+    #define DIR_TYPE 0b010
+    #define IND_TYPE 0b011
+    #define IDX_TYPE 0b100
+    #define IDX_DIR_TYPE 0b110
+    #define IDX_IND_TYPE 0b111
+    #define NO_ARGS 0b000
 
     #define __REG_SIZE__ 1
     #define __IND_SIZE__ 2
@@ -112,7 +115,7 @@
     void mempool_placement_constructor(mempool_placement_t *placement,
                                             int nb_pool, int nb_prog);
 
-    void load_program_at_addr(corewar_t *corewar, int addr, prog_t *prog);
+    int load_program_at_addr(corewar_t *corewar, int addr, prog_t *prog);
     int get_pool_placement(corewar_t *corewar, memory_pool_t mempool[MEM_SIZE],
                                                     mempool_placement_t tmp[]);
 

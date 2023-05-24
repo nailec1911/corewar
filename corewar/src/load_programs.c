@@ -13,7 +13,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-void load_program_at_addr(corewar_t *corewar, int addr, prog_t *prog)
+int load_program_at_addr(corewar_t *corewar, int addr, prog_t *prog)
 {
     corewar->champion_pool[prog->prog_number].addr = addr;
     corewar->champion_pool[prog->prog_number].size = prog->header->prog_size;
@@ -24,6 +24,7 @@ void load_program_at_addr(corewar_t *corewar, int addr, prog_t *prog)
         corewar->memory[(addr + i) % MEM_SIZE] = prog->program[i];
         corewar->owership[(addr + i) % MEM_SIZE] = prog->prog_number + 1;
     }
+    return SUCCESS;
 }
 
 int get_pool_placement(corewar_t *corewar, memory_pool_t mempool[MEM_SIZE],
@@ -52,7 +53,8 @@ bool place_normally(corewar_t *corewar, memory_pool_t mempool[MEM_SIZE])
     mempool_placement_t tmp[nb_pool];
     mempool_placement_constructor(tmp, nb_pool, corewar->ind_prog);
 
-    get_pool_placement(corewar, mempool, tmp);
+    if (get_pool_placement(corewar, mempool, tmp) != SUCCESS)
+        return false;
     use_pool_placement(corewar, tmp, mempool);
     return true;
 }
@@ -70,8 +72,9 @@ int load_programs(corewar_t *corewar)
         corewar->program[i].prog_number = i;
         corewar->program[i].registers[0] = corewar->program[i].prog_id;
     }
-    if (place_prog_with_laddr(corewar) != SUCCESS)
+    if (place_prog_with_laddr(corewar) != SUCCESS) {
         return ERROR;
+    }
 
     get_pool_nbr(mempool, corewar->champion_pool, corewar->memory);
     if (!verif_space_left(corewar, mempool) ||

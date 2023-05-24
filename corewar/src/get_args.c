@@ -26,8 +26,10 @@ static void get_args_kind(prog_t *prog, uint8_t memory[MEM_SIZE], int op_code)
     prog->coding_byte = 1;
     for (int i = 0; i < MAX_ARGS_NUMBER; ++i) {
         prog->args.kind[i] = 0b11 & memory[prog->cursor] >> (6 - (i * 2));
-        if (is_idx_instruction(op_code) && prog->args.kind[i] == DIR_TYPE)
-            prog->args.kind[i] = IND_TYPE;
+        if (is_idx_instruction(op_code) && (prog->args.kind[i] == DIR_TYPE ||
+                    prog->args.kind[i] == IND_TYPE)) {
+            prog->args.kind[i] |= IDX_TYPE;
+        }
     }
     prog->cursor++;
 }

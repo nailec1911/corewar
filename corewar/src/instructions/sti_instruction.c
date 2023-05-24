@@ -13,13 +13,14 @@
 #include "macro_errors.h"
 
 static int get_sti_value
-(prog_t *prog, int kind, int value, uint8_t memory[MEM_SIZE])
+(prog_t *prog, int kind, int value, uint8_t *memory)
 {
-    (void)memory;
     if (kind == REG_TYPE)
         return get_register_content(prog, value);
-    if (kind == IND_TYPE)
+    if (kind == IDX_DIR_TYPE)
         return value;
+    if (kind == IDX_IND_TYPE)
+        return get_near_ind_value(value, memory, prog->pc, __IND_SIZE__);
     return FAILURE;
 }
 
@@ -39,8 +40,8 @@ int sti_instruction(prog_t *prog, corewar_t *cw)
             cw->memory);
     offset = idx_1 + idx_2;
     for (int i = 0; i < REG_SIZE; ++i) {
-        cw->memory[(prog->pc + i + (offset % IDX_MOD)) % MEM_SIZE]
-            = ((1 << 8) - 1) & value >> (24 - (i * 8));
+        cw->memory[(prog->pc + i + (offset % IDX_MOD)) % MEM_SIZE] =
+            0xff & value >> (24 - (i * 8));
     }
     return SUCCESS;
 }

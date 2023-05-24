@@ -19,17 +19,20 @@ int fork_instruction(prog_t *prog, corewar_t *cw)
     int prog_idx = prog->prog_number;
     if (!new_list)
         return ERROR;
-
+    int j = 0;
     for (int i = 0; i < cw->ind_prog - 1; ++i) {
-        new_list[i] = cw->program[i];
+        new_list[j] = cw->program[i];
+        if (i == prog_idx)
+            j++;
+        j++;
     }
-
-    prog_t fork_prog = new_list[prog_idx];
+    prog_t fork_prog = cw->program[prog_idx];
     fork_prog.cycles_to_wait = -1;
     fork_prog.pc += fork_prog.args.value[0] % IDX_MOD;
-    new_list[cw->ind_prog - 1] = fork_prog;
+    new_list[prog_idx + 1] = fork_prog;
     cw->program = new_list;
-
     *prog = new_list[prog_idx];
-    return SUCCESS;
+    for (int i = prog_idx + 1; i < cw->ind_prog; ++i)
+        cw->program[i].prog_number++;
+    return (SUCCESS);
 }

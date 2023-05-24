@@ -10,12 +10,15 @@
 
 int place_prog_with_laddr(corewar_t *corewar)
 {
+    int ret = 0;
     for (int i = 0; i < corewar->ind_prog; ++i) {
-        prog_t prog = corewar->program[i];
-        if (prog.load_address != -1 && !is_valid_place(corewar->memory, &prog))
+        prog_t *prog = &corewar->program[i];
+        if (prog->load_address != -1 && !is_valid_place(corewar->memory, prog))
             return ERROR;
-        if (prog.load_address != -1)
-            load_program_at_addr(corewar, prog.load_address, &prog);
+        if (prog->load_address != -1)
+            ret = load_program_at_addr(corewar, prog->load_address, prog);
+        if (ret != SUCCESS)
+            return FAILURE;
     }
     return SUCCESS;
 }
@@ -45,8 +48,7 @@ use_pool_placement(corewar_t *corewar, mempool_placement_t tmp[],
 
     for (int i = 0; i < nb_pool; ++i) {
         if (tmp[i].mempool_idx != -1)
-            place_program_with_pool_placement(corewar,
-                    tmp[i], mempool);
+            place_program_with_pool_placement(corewar, tmp[i], mempool);
     }
     return SUCCESS;
 }
