@@ -32,6 +32,5 @@ int corewar(char *argv[])
     }
     load_programs(&corewar);
     corewar_loop(&corewar);
-    // memory_dump(corewar.memory, corewar.owership);
     return SUCCESS;
 }

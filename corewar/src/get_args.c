@@ -38,15 +38,8 @@ static void get_mono_args(prog_t *prog, uint8_t mem[MEM_SIZE])
         prog->args.kind[0] = DIR_TYPE;
         return get_args(&prog->cursor, mem, DIR_SIZE, &prog->args.value[0]);
     }
-    if (mem[prog->pc] == ZJMP) {
-        prog->args.kind[0] = IND_TYPE;
-        return get_args(&prog->cursor, mem, IND_SIZE, &prog->args.value[0]);
-    }
-    if (mem[prog->pc] == FORK) {
-        prog->args.kind[0] = IND_TYPE;
-        return get_args(&prog->cursor, mem, IND_SIZE, &prog->args.value[0]);
-    }
-    if (mem[prog->pc] == LFORK) {
+    if (mem[prog->pc] == ZJMP || mem[prog->pc] == FORK ||
+            mem[prog->pc] == LFORK) {
         prog->args.kind[0] = IND_TYPE;
         return get_args(&prog->cursor, mem, IND_SIZE, &prog->args.value[0]);
     }

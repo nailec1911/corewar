@@ -25,10 +25,6 @@ static int get_sti_value
 
 int sti_instruction(prog_t *prog, corewar_t *cw)
 {
-<<<<<<< Updated upstream
-=======
-    printf("sti %d\n", cw->current_cycle);
->>>>>>> Stashed changes
     int value = 0;
     int idx_1 = 0;
     int idx_2 = 0;
@@ -42,7 +38,6 @@ int sti_instruction(prog_t *prog, corewar_t *cw)
     idx_2 = get_sti_value(prog, prog->args.kind[2], prog->args.value[2],
             cw->memory);
     offset = idx_1 + idx_2;
-    printf("addr : %d\n", prog->pc + (offset % IDX_MOD));
     for (int i = 0; i < REG_SIZE; ++i) {
         cw->memory[(prog->pc + i + (offset % IDX_MOD)) % MEM_SIZE]
             = ((1 << 8) - 1) & value >> (24 - (i * 8));
