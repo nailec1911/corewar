@@ -28,8 +28,6 @@ static void free_tab_instruction(instruction_t **tab)
     if (!tab)
         return;
     for (int i = 0; tab[i]; i += 1) {
-        if (tab[i]->label)
-            free(tab[i]->label);
         if (tab[i]->line)
             free(tab[i]->line);
         free_args(tab[i]->args);
@@ -56,7 +54,6 @@ int convert_asm(const char *path)
         return ERROR;
     if (skip_header(&compiler) == ERROR
     || parse_prog(&compiler) == ERROR
-    || count_bytes(&compiler) == ERROR
     || replace_labels(&compiler) == ERROR
     || write_compiled(&compiler) == ERROR) {
         destroy_struct(&compiler);

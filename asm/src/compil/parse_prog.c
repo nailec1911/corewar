@@ -9,6 +9,17 @@
 #include "asm.h"
 #include "compil.h"
 
+static int analyse_line(asm_t *compiler, instruction_t *line)
+{
+    if (analyse_instruction(compiler, line) == ERROR)
+        return ERROR;
+    if (check_instruction(compiler, line) == ERROR)
+        return ERROR;
+    if (count_byte_instruction(compiler, line) == ERROR)
+        return ERROR;
+    return SUCCESS;
+}
+
 int parse_prog(asm_t *compiler)
 {
     if (!compiler)
@@ -18,10 +29,7 @@ int parse_prog(asm_t *compiler)
     if (!compiler->tab_instruction)
         return SUCCESS;
     for (int i = 0; compiler->tab_instruction[i]; i += 1) {
-        if (analyse_instruction(compiler, compiler->tab_instruction[i])
-        == ERROR)
-            return ERROR;
-        if (check_instruction(compiler, compiler->tab_instruction[i]) == ERROR)
+        if (analyse_line(compiler, compiler->tab_instruction[i]) == ERROR)
             return ERROR;
     }
     return SUCCESS;

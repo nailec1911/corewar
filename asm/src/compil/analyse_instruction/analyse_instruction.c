@@ -10,17 +10,18 @@
 #include "asm.h"
 #include "create_instruction.h"
 #include "my_utils.h"
+#include "compil.h"
 
-static int decla_label(asm_t *compiler, instruction_t *line, char *name)
+static bool is_correct_label(char *name)
 {
-    (void )compiler;
+    if (name[my_strlen(name) - 1] != LABEL_CHAR)
+        return false;
     name[my_strlen(name) - 1] = '\0';
     for (int i = 0; name[i]; i += 1) {
         if (!is_in(name[i], LABEL_CHARS))
-            return ERROR;
+            return false;
     }
-    line->label = my_strdup(name);
-    return SUCCESS;
+    return true;
 }
 
 static int set_info_cmd(asm_t *compiler, instruction_t *line, char **splited)
@@ -44,8 +45,8 @@ int analyse_instruction(asm_t *compiler, instruction_t *line)
     if (!compiler)
         return ERROR;
     splited = my_str_to_word_array(line->line, sep);
-    if (is_label(splited[0])) {
-        if (decla_label(compiler, line, splited[0]) == ERROR)
+    if (is_correct_label(splited[0])) {
+        if (declare_label(compiler, splited[0]) == ERROR)
             return ERROR;
         label = 1;
     }
