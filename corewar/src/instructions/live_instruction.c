@@ -18,6 +18,10 @@ int live_instruction(prog_t *prog, corewar_t *cw)
 {
     (void)cw;
     (void)prog;
+<<<<<<< Updated upstream
+=======
+    printf("live: %d\n", cw->current_cycle);
+>>>>>>> Stashed changes
     char *name = NULL;
     for (int i = 0; i < cw->ind_prog; i += 1) {
         if (cw->program[i].prog_id == prog->prog_id) {

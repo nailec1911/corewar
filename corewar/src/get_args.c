@@ -36,25 +36,25 @@ static void get_mono_args(prog_t *prog, uint8_t mem[MEM_SIZE])
 {
     if (mem[prog->pc] == LIVE) {
         prog->args.kind[0] = DIR_TYPE;
-        return get_args(&prog->cursor, mem, __DIR_SIZE__, &prog->args.value[0]);
+        return get_args(&prog->cursor, mem, DIR_SIZE, &prog->args.value[0]);
     }
     if (mem[prog->pc] == ZJMP) {
         prog->args.kind[0] = IND_TYPE;
-        return get_args(&prog->cursor, mem, __IND_SIZE__, &prog->args.value[0]);
+        return get_args(&prog->cursor, mem, IND_SIZE, &prog->args.value[0]);
     }
     if (mem[prog->pc] == FORK) {
         prog->args.kind[0] = IND_TYPE;
-        return get_args(&prog->cursor, mem, __IND_SIZE__, &prog->args.value[0]);
+        return get_args(&prog->cursor, mem, IND_SIZE, &prog->args.value[0]);
     }
     if (mem[prog->pc] == LFORK) {
         prog->args.kind[0] = IND_TYPE;
-        return get_args(&prog->cursor, mem, __IND_SIZE__, &prog->args.value[0]);
+        return get_args(&prog->cursor, mem, IND_SIZE, &prog->args.value[0]);
     }
     if (mem[prog->pc] == AFF) {
         prog->args.kind[0] = REG_TYPE;
         prog->coding_byte = 1;
         prog->cursor++;
-        return get_args(&prog->cursor, mem, __REG_SIZE__, &prog->args.value[0]);
+        return get_args(&prog->cursor, mem, 1, &prog->args.value[0]);
     }
 }
 

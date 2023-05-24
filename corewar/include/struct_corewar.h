@@ -97,7 +97,7 @@
     int swap_endian(int value, int nb_byte);
     int load_programs(corewar_t *corewar);
 
-    void memory_dump(uint8_t memory[MEM_SIZE], uint8_t ownership[MEM_SIZE]);
+    int memory_dump(uint8_t memory[MEM_SIZE]);
 
     void sort_program(prog_t **list, int len);
     void mempool_contructor(memory_pool_t *mempool);

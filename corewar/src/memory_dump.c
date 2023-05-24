@@ -2,67 +2,48 @@
 ** EPITECH PROJECT, 2023
 ** corewar
 ** File description:
-** memory_dump
+** memdump
 */
 
 #include <stdint.h>
-#include <stdio.h>
 #include <unistd.h>
-
 #include "op.h"
+#include "macro_errors.h"
 #include "struct_corewar.h"
-#include "color.h"
 
-static void display_colors(int i, uint8_t mem)
+static void write_byte(uint8_t byte)
 {
-    switch (i) {
-        case (0):
-            printf(NO_COLOR "%.2hhx ", mem);
-            break;
-        case (1):
-            printf(RED "%.2hhx ", mem);
-            break;
-        case (2):
-            printf(YELLOW "%.2hhx ", mem);
-            break;
-        case (3):
-            printf(BLUE "%.2hhx ", mem);
-            break;
-        case (4):
-            printf(PURPLE "%.2hhx ", mem);
-            break;
-        case (5):
-            printf(CYAN "%.2hhx ", mem);
-            break;
-        case (6):
-            printf(WHITE "%.2hhx ", mem);
-            break;
-        case (7):
-            printf(GREEN "%.2hhx ", mem);
-            break;
-        case (8):
-            printf(DARKCYAN "%.2hhx ", mem);
-            break;
-        case (9):
-            printf(BLACK "%.2hhx ", mem);
-            break;
-    };
+    char conv[16] = "0123456789ABCDEF";
+
+    write(1, &conv[(byte >> 4) & 0x0f], 1);
+    write(1, &conv[byte & 0x0f], 1);
 }
 
-void memory_dump(uint8_t memory[MEM_SIZE], uint8_t ownership[MEM_SIZE])
+static void write_nb_line(unsigned int i)
 {
-    int i = 0;
+    write(1, "0x", 2);
+    write_byte((uint8_t)((i >> 8) & 0xff));
+    write_byte((uint8_t)(i & 0xff));
+}
 
-    while (i < MEM_SIZE) {
-        printf(F_COLOR "0x%x\t", i);
-        for (int j = 0; j < 32; j++) {
-            if (i + j % 6144) {
-                printf(YELLOW "%.2hhx ", memory[i + j]);
-            } else {
-                display_colors(ownership[i + j], memory[i + j]);
-            }
-        }
-        printf(NO_COLOR "\n");
-        i += 32;
+static int dump_line(uint8_t *memory)
+{
+    for (int i = 0; i < 32; i += 1) {
+        write(1, " ", 1);
+        write_byte(memory[i]);
     }
+    return SUCCESS;
+}
+
+int memory_dump(uint8_t memory[MEM_SIZE])
+{
+    if (!memory)
+        return ERROR;
+
+    for (int i = 0; i < MEM_SIZE / 32; i += 1) {
+        write_nb_line(i);
+        dump_line(memory + i * 32);
+        write(1, "\n", 1);
+    }
+    return SUCCESS;
 }

@@ -28,6 +28,10 @@ int lldi_instruction(prog_t *prog, corewar_t *cw)
     int idx_2 = get_lldi_value(prog, prog->args.kind[1], prog->args.value[1]);
     int addr = (idx_1 + idx_2);
     value = get_far_ind_value(addr, cw->memory, prog->pc, IND_SIZE);
+    if (value == 0)
+        prog->carry = 1;
+    else
+        prog->carry = 0;
 
     prog->registers[prog->args.value[2] - 1] = value;
 

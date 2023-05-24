@@ -12,6 +12,12 @@
 
 int st_instruction(prog_t *prog, corewar_t *cw)
 {
+<<<<<<< Updated upstream
+=======
+    //printf("st\n");
+    if (!is_valid_register(prog->args.value[0]))
+        return SUCCESS;
+>>>>>>> Stashed changes
     int value = get_register_content(prog, prog->args.value[0]);
 
     if (prog->args.kind[1] == REG_TYPE)

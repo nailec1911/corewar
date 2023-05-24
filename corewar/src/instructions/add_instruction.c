@@ -15,6 +15,10 @@
 int add_instruction(prog_t *prog, corewar_t *cw)
 {
     (void)cw;
+<<<<<<< Updated upstream
+=======
+    printf("add %d\n", cw->current_cycle);
+>>>>>>> Stashed changes
     for (int i = 0; i < 3; ++i)
         if (!is_valid_register(prog->args.value[i]))
             return FAILURE;

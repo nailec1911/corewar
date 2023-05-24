@@ -35,8 +35,10 @@ int execute_insutruction(prog_t *prog, corewar_t *corewar)
 {
     int op_code = corewar->memory[prog->pc % MEM_SIZE] - 1;
 
-    if (op_code < 0 || op_code > 15)
+    if (op_code < 0 || op_code > 15) {
+        prog->pc++;
         return 0;
+    }
 
     return instructions[op_code](prog, corewar);
 }

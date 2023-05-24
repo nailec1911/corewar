@@ -34,7 +34,8 @@ static void execute_program(corewar_t *cw, int idx)
 static void execute_programs(corewar_t *cw, int cycles)
 {
     (void)cycles;
-    for (int i = 0; i < cw->ind_prog; ++i) {
+    int no_fork = cw->ind_prog;
+    for (int i = 0; i < no_fork; ++i) {
         if (cw->program[i].isdead)
             continue;
         if (cw->program[i].cycles_to_wait == -1) {
@@ -53,7 +54,7 @@ bool vm_condition(corewar_t *corewar)
 {
     int idx = 0;
     if (corewar->current_cycle == corewar->nb_cycles_to_dump) {
-        memory_dump(corewar->memory, corewar->owership);
+        memory_dump(corewar->memory);
         return false;
     }
     if (corewar->nb_prog <= 1) {
