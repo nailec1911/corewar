@@ -19,10 +19,8 @@ char *get_file(const char *name)
 
     if (fd <= 0)
         return NULL;
-    if ((len = lseek(fd, 0, SEEK_END)) < 21) {
-        print_error("Source file is too short.\n");
+    if ((len = lseek(fd, 0, SEEK_END)) < 21)
         return NULL;
-    }
     if ((res = malloc(sizeof(char) * (len + 1))) == NULL)
         return NULL;
     if (lseek(fd, 0, SEEK_SET) < 0)

@@ -12,7 +12,9 @@
 
     int parse_prog(asm_t *compiler);
     int get_tab_instruction(asm_t *compiler);
-    int analyse_instruction(asm_t *compiler, instruction_t *line);
-    int check_instruction(asm_t *compiler, instruction_t *line);
+    int analyse_line(asm_t *compiler, instruction_t *line);
+    op_t search_cmd(char *name);
+    int handle_args(asm_t *compiler, instruction_t *line, char **splited);
+    int get_arg(asm_t *compiler, instruction_t *line, char *param);
 
 #endif /* !COMPIL_H_ */

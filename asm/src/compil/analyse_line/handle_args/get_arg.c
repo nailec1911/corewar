@@ -2,18 +2,16 @@
 ** EPITECH PROJECT, 2023
 ** corewar
 ** File description:
-** add_arg
+** get_arg
 */
 
 #include "asm.h"
-#include "create_instruction.h"
 #include "macro_errors.h"
 #include "my_utils.h"
+#include "labels.h"
 
 static int add_register(instruction_t *line, char *param)
 {
-    if (!line || !param)
-        return ERROR;
     line->args[line->nb_args - 1].type = T_REG;
     line->args[line->nb_args - 1].size_val = 1;
     line->args[line->nb_args - 1].value = easy_get_nb(param);
@@ -23,37 +21,41 @@ static int add_register(instruction_t *line, char *param)
     return SUCCESS;
 }
 
-static int add_direct(asm_t *compiler, instruction_t *line, char *param)
+static int add_direct(instruction_t *line, char *param)
 {
-    if (!line || !param)
-        return ERROR;
     line->args[line->nb_args - 1].type = T_DIR;
     line->args[line->nb_args - 1].size_val = DIR_SIZE;
     if (param[0] == LABEL_CHAR) {
-        if (get_name_label(compiler, line, param + 1) == ERROR)
-            return ERROR;
+        line->args[line->nb_args - 1].label = param + 1;
+        line->args[line->nb_args - 1].value = 0;
         return SUCCESS;
+    }
+    for (int i = 0; param[i] != '\0'; i += 1) {
+        if (param[i] < '0' || '9' < param[i])
+            return ERROR;
     }
     line->args[line->nb_args - 1].value = easy_get_nb(param);
     return SUCCESS;
 }
 
-static int add_indirect(asm_t *compiler, instruction_t *line, char *param)
+static int add_indirect(instruction_t *line, char *param)
 {
-    if (!line || !param)
-        return ERROR;
     line->args[line->nb_args - 1].type = T_IND;
     line->args[line->nb_args - 1].size_val = IND_SIZE;
     if (param[0] == LABEL_CHAR) {
-        if (get_name_label(compiler, line, param + 1) == ERROR)
-            return ERROR;
+        line->args[line->nb_args - 1].label = param + 1;
+        line->args[line->nb_args - 1].value = 0;
         return SUCCESS;
+    }
+    for (int i = 0; param[i] != '\0'; i += 1) {
+        if (param[i] < '0' || '9' < param[i])
+            return ERROR;
     }
     line->args[line->nb_args - 1].value = easy_get_nb(param);
     return SUCCESS;
 }
 
-int add_arg(asm_t *compiler, instruction_t *line, char *param)
+int get_arg(asm_t *compiler, instruction_t *line, char *param)
 {
     if (!compiler || !line || !param)
         return ERROR;
@@ -64,11 +66,11 @@ int add_arg(asm_t *compiler, instruction_t *line, char *param)
         return SUCCESS;
     }
     if (param[0] == DIRECT_CHAR) {
-        if (add_direct(compiler, line, param + 1) == ERROR)
+        if (add_direct(line, param + 1) == ERROR)
             return ERROR;
         return SUCCESS;
     }
-    if (add_indirect(compiler, line, param) == ERROR)
+    if (add_indirect(line, param) == ERROR)
         return ERROR;
     return SUCCESS;
 }

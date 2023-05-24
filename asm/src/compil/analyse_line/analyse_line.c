@@ -2,25 +2,26 @@
 ** EPITECH PROJECT, 2023
 ** corewar
 ** File description:
-** analyse_instruction
+** analyse_line
 */
 
 #include <stddef.h>
 #include "macro_errors.h"
 #include "asm.h"
-#include "create_instruction.h"
 #include "my_utils.h"
+#include "compil.h"
+#include "labels.h"
 
-static int decla_label(asm_t *compiler, instruction_t *line, char *name)
+static bool is_correct_label(char *name)
 {
-    (void )compiler;
+    if (name[my_strlen(name) - 1] != LABEL_CHAR)
+        return false;
     name[my_strlen(name) - 1] = '\0';
     for (int i = 0; name[i]; i += 1) {
         if (!is_in(name[i], LABEL_CHARS))
-            return ERROR;
+            return false;
     }
-    line->label = my_strdup(name);
-    return SUCCESS;
+    return true;
 }
 
 static int set_info_cmd(asm_t *compiler, instruction_t *line, char **splited)
@@ -35,17 +36,18 @@ static int set_info_cmd(asm_t *compiler, instruction_t *line, char **splited)
     return SUCCESS;
 }
 
-int analyse_instruction(asm_t *compiler, instruction_t *line)
+int analyse_line(asm_t *compiler, instruction_t *line)
 {
-    char **splited = NULL;
+    char *splited[MAX_ARGS_NUMBER + 1] = {0};
     char sep[4] = {' ', '\t', SEPARATOR_CHAR, '\0'};
     int label = 0;
 
-    if (!compiler)
+    if (!compiler || !line)
         return ERROR;
-    splited = my_str_to_word_array(line->line, sep);
-    if (is_label(splited[0])) {
-        if (decla_label(compiler, line, splited[0]) == ERROR)
+    if (split_str(splited, line->line, sep, MAX_ARGS_NUMBER + 1) == ERROR)
+        return ERROR;
+    if (is_correct_label(splited[0])) {
+        if (declare_label(compiler, splited[0]) == ERROR)
             return ERROR;
         label = 1;
     }
@@ -55,6 +57,5 @@ int analyse_instruction(asm_t *compiler, instruction_t *line)
         return ERROR;
     if (handle_args(compiler, line, splited + label + 1) == ERROR)
         return ERROR;
-    free_array(splited);
     return SUCCESS;
 }

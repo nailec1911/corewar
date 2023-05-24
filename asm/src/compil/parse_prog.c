@@ -8,6 +8,7 @@
 #include "macro_errors.h"
 #include "asm.h"
 #include "compil.h"
+#include "labels.h"
 
 int parse_prog(asm_t *compiler)
 {
@@ -18,11 +19,10 @@ int parse_prog(asm_t *compiler)
     if (!compiler->tab_instruction)
         return SUCCESS;
     for (int i = 0; compiler->tab_instruction[i]; i += 1) {
-        if (analyse_instruction(compiler, compiler->tab_instruction[i])
-        == ERROR)
-            return ERROR;
-        if (check_instruction(compiler, compiler->tab_instruction[i]) == ERROR)
+        if (analyse_line(compiler, compiler->tab_instruction[i]) == ERROR)
             return ERROR;
     }
+    if (replace_labels(compiler) == ERROR)
+        return ERROR;
     return SUCCESS;
 }
