@@ -23,7 +23,8 @@ int corewar(char *argv[])
     if (parsing_corewar(argv, &corewar) == ERROR)
         return ERROR;
     for (int i = 0; i < corewar.ind_prog; ++i) {
-        init_prog(&corewar.program[i]);
+        if (init_prog(&corewar.program[i]) != SUCCESS)
+            return ERROR;
         if (corewar.program[i].header->magic != COREWAR_EXEC_MAGIC)
             return ERROR;
     }
