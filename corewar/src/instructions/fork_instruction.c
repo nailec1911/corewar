@@ -27,8 +27,8 @@ int fork_instruction(prog_t *prog, corewar_t *cw)
         j++;
     }
     prog_t fork_prog = cw->program[prog_idx];
-    fork_prog.cycles_to_wait = -1;
     fork_prog.pc += fork_prog.args.value[0] % IDX_MOD;
+    set_cycles_to_wait(&fork_prog, cw->memory[fork_prog.pc % MEM_SIZE] - 1);
     new_list[prog_idx + 1] = fork_prog;
     cw->program = new_list;
     *prog = new_list[prog_idx];

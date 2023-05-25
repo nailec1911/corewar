@@ -28,25 +28,20 @@ static void execute_program(corewar_t *cw, int idx)
     fetch(&cw->program[idx], cw->memory);
     if (execute_insutruction(&cw->program[idx], cw) != ZJMP)
         peek_next_instruction(&cw->program[idx]);
-    cw->program[idx].cycles_to_wait = -1;
 }
 
 static void execute_programs(corewar_t *cw, int cycles)
 {
     (void)cycles;
-    int no_fork = cw->ind_prog;
-    for (int i = 0; i < no_fork; ++i) {
+    for (int i = 0; i < cw->ind_prog; ++i) {
         if (cw->program[i].isdead)
             continue;
-        if (cw->program[i].cycles_to_wait == -1) {
+        if (cw->program[i].cycles_to_wait == 0) {
+            execute_program(cw, i);
             set_cycles_to_wait(&cw->program[i],
             cw->memory[cw->program[i].pc % MEM_SIZE] - 1);
-            continue;
         }
-        if (cw->program[i].cycles_to_wait == 0)
-            execute_program(cw, i);
-        else
-            cw->program[i].cycles_to_wait--;
+        cw->program[i].cycles_to_wait--;
     }
 }
 
@@ -79,6 +74,5 @@ int corewar_loop(corewar_t *corewar)
         corewar->current_cycle++;
         kill_prog(corewar);
     }
-
     return SUCCESS;
 }

@@ -12,6 +12,6 @@ int set_cycles_to_wait(prog_t *prog, int op_code)
 {
     if (op_code < 0 || op_code > 15)
         return FAILURE;
-    prog->cycles_to_wait = op_tab[op_code].nbr_cycles - 2;
+    prog->cycles_to_wait = op_tab[op_code].nbr_cycles;
     return SUCCESS;
 }

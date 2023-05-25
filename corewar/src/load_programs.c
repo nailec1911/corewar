@@ -59,6 +59,13 @@ bool place_normally(corewar_t *corewar, memory_pool_t mempool[MEM_SIZE])
     return true;
 }
 
+static void init_cycles(corewar_t *cw)
+{
+    for (int i = 0; i < cw->ind_prog; ++i)
+        set_cycles_to_wait(&cw->program[i],
+        cw->memory[cw->program[i].pc % MEM_SIZE] - 1);
+}
+
 int load_programs(corewar_t *corewar)
 {
     memory_pool_t mempool[MEM_SIZE] = {0};
@@ -72,13 +79,12 @@ int load_programs(corewar_t *corewar)
         corewar->program[i].prog_number = i;
         corewar->program[i].registers[0] = corewar->program[i].prog_id;
     }
-    if (place_prog_with_laddr(corewar) != SUCCESS) {
+    if (place_prog_with_laddr(corewar) != SUCCESS)
         return ERROR;
-    }
-
     get_pool_nbr(mempool, corewar->champion_pool, corewar->memory);
     if (!verif_space_left(corewar, mempool) ||
         !place_normally(corewar, mempool))
         return ERROR;
+    init_cycles(corewar);
     return SUCCESS;
 }
