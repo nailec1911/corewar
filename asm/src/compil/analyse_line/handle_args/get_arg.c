@@ -30,6 +30,8 @@ static int add_direct(instruction_t *line, char *param)
         line->args[line->nb_args - 1].value = 0;
         return SUCCESS;
     }
+    if (param[0] == '\0')
+        return ERROR;
     for (int i = 0; param[i] != '\0'; i += 1) {
         if ((param[i] < '0' || '9' < param[i]) && !(i == 0 && param[i] == '-'))
             return ERROR;
@@ -47,6 +49,8 @@ static int add_indirect(instruction_t *line, char *param)
         line->args[line->nb_args - 1].value = 0;
         return SUCCESS;
     }
+    if (param[0] == '\0')
+        return ERROR;
     for (int i = 0; param[i] != '\0'; i += 1) {
         if ((param[i] < '0' || '9' < param[i]) && !(i == 0 && param[i] == '-'))
             return ERROR;
