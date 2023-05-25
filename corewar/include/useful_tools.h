@@ -15,5 +15,6 @@
     int my_strlen(char const *const str);
     bool my_strcmp(char const *s1, char const *s2);
     char *my_strdup(char const *const str);
+    int my_put_nbr(int valeur);
 
 #endif /* !USEFUL_TOOLS_H_ */

@@ -7,6 +7,7 @@
 
 #include <stdbool.h>
 #include <stdlib.h>
+#include "op.h"
 #include "struct_corewar.h"
 #include "flag_management.h"
 #include "useful_tools.h"
@@ -30,6 +31,8 @@ int parse_flag(char **argv, int index, corewar_t *corewar)
 
 int parsing_corewar(char *argv[], corewar_t *corewar)
 {
+    corewar->nb_cycle_to_die = CYCLE_TO_DIE;
+    corewar->nb_prog_number = 1;
     corewar->program = malloc(sizeof(prog_t) * 1);
     if (corewar->program == NULL)
         return ERROR;

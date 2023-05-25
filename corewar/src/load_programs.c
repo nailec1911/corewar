@@ -11,77 +11,80 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
-static bool is_valid_place(uint8_t memory[MEM_SIZE], prog_t *prog)
+int load_program_at_addr(corewar_t *corewar, int addr, prog_t *prog)
 {
-    printf("entrypoint %d\n", prog->load_address);
+    corewar->champion_pool[prog->prog_number].addr = addr;
+    corewar->champion_pool[prog->prog_number].size = prog->header->prog_size;
+
+    prog->pc = addr;
+
     for (int i = 0; i < prog->header->prog_size; ++i) {
-        if (memory[(prog->load_address + i) % MEM_SIZE] != VALID_SPACE) {
-            printf("false\n");
-            return false;
-        }
+        corewar->memory[(addr + i) % MEM_SIZE] = prog->program[i];
+        corewar->owership[(addr + i) % MEM_SIZE] = prog->prog_number + 1;
     }
+    return SUCCESS;
+}
+
+int get_pool_placement(corewar_t *corewar, memory_pool_t mempool[MEM_SIZE],
+                                            mempool_placement_t tmp[])
+{
+    int p_idx = 0;
+
+    for (int i = 0; i < corewar->ind_prog; ++i) {
+        p_idx = get_max_idx_mempool(mempool);
+        if (corewar->program[i].load_address == -1 &&
+                corewar->program[i].header->prog_size <= mempool[p_idx].size) {
+            mempool[p_idx].size -= corewar->program[i].header->prog_size;
+            tmp[p_idx].mempool_idx = p_idx;
+            add_index_to_end(tmp[p_idx].array, i, corewar->ind_prog);
+            continue;
+        }
+        if (corewar->program[i].load_address == -1)
+            return FAILURE;
+    }
+    return SUCCESS;
+}
+
+bool place_normally(corewar_t *corewar, memory_pool_t mempool[MEM_SIZE])
+{
+    const int nb_pool = get_nb_mempool(mempool);
+    mempool_placement_t tmp[nb_pool];
+    mempool_placement_constructor(tmp, nb_pool, corewar->ind_prog);
+
+    if (get_pool_placement(corewar, mempool, tmp) != SUCCESS)
+        return false;
+    use_pool_placement(corewar, tmp, mempool);
     return true;
 }
 
-static void
-load_program_at_addr(prog_t *prog, uint8_t memory[MEM_SIZE], int addr)
+static void init_cycles(corewar_t *cw)
 {
-    for (int i = 0; i < prog->header->prog_size; ++i) {
-        memory[(addr + i) % MEM_SIZE] = prog->program[i];
-    }
-}
-
-static void
-get_pool_nbr(memory_pool_t mempool[MEM_SIZE / 2], uint8_t memory[MEM_SIZE])
-{
-    int idx = 0;
-
-    for (int i = 0; i < MEM_SIZE; ++i) {
-        if (memory[i] == VALID_SPACE)
-            mempool[idx].addr = i;
-        while (memory[i++] == VALID_SPACE)
-            mempool[idx].size++;
-        idx++;
-    }
-    if (memory[0] == VALID_SPACE && memory[MEM_SIZE - 1] == VALID_SPACE) {
-        mempool[0].addr = mempool[idx - 1].addr;
-        mempool[0].size += mempool[idx - 1].size;
-    }
-}
-
-void sort_program(prog_t **list, int len)
-{
-    for (int i = 0; i < len - 1; ++i) {
-        if ((*list)[i].header->prog_size < (*list)[i + 1].header->prog_size) {
-            prog_t temp = (*list)[i];
-            (*list)[i] = (*list)[i + 1];
-            (*list)[i + 1] = temp;
-            i = 0;
-        }
-    }
+    for (int i = 0; i < cw->ind_prog; ++i)
+        set_cycles_to_wait(&cw->program[i],
+        cw->memory[cw->program[i].pc % MEM_SIZE] - 1);
 }
 
 int load_programs(corewar_t *corewar)
 {
-    memory_pool_t mempool[MEM_SIZE / 2] = {0};
-    int nb_prog_to_place = corewar->ind_prog;
-    for (int i = 0; i < MEM_SIZE / 2; ++i) {
-        mempool[i].addr = -1;
-        mempool[i].size = 0;
-    }
+    memory_pool_t mempool[MEM_SIZE] = {0};
+    mempool_contructor(mempool);
+    mempool_contructor(corewar->champion_pool);
+
     if (!corewar)
         return ERROR;
-    for (int i = 0; i < corewar->ind_prog; ++i) {
-        prog_t prog = corewar->program[i];
-        if (prog.load_address != -1 && !is_valid_place(corewar->memory, &prog))
-            return ERROR;
-        if (prog.load_address != -1) {
-            load_program_at_addr(&prog, corewar->memory, prog.load_address);
-            nb_prog_to_place++;
-        }
-    }
-    get_pool_nbr(mempool, corewar->memory);
     sort_program(&corewar->program, corewar->ind_prog);
+    for (int i = 0; i < corewar->ind_prog; ++i) {
+        corewar->program[i].prog_number = i;
+        corewar->program[i].registers[0] = corewar->program[i].prog_id;
+    }
+    if (place_prog_with_laddr(corewar) != SUCCESS)
+        return ERROR;
+    get_pool_nbr(mempool, corewar->champion_pool, corewar->memory);
+    if (!verif_space_left(corewar, mempool) ||
+        !place_normally(corewar, mempool))
+        return ERROR;
+    init_cycles(corewar);
     return SUCCESS;
 }

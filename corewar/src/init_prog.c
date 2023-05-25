@@ -37,6 +37,7 @@ int init_prog(prog_t *prog)
     fread(buffer, size, 1, prog->prog_file);
     prog->program = buffer + sizeof(header_t);
     set_header(prog);
+    prog->cycles_to_wait = 0;
     for (int j = 0; j < REG_NUMBER; ++j)
         prog->registers[j] = 0;
     return SUCCESS;
