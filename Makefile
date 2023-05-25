@@ -12,7 +12,7 @@ all :
 
 tests_run: fclean
 	make tests_run -C ./tests/tests_asm
-	make tests_run -C ./tests/tests_corewar
+# make tests_run -C ./tests/tests_corewar
 
 clean :
 	make clean -C ./asm

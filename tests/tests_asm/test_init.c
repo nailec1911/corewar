@@ -60,10 +60,10 @@ Test(init_compil_, init_worked){
     cr_assert_eq(compiler.header.magic, COREWAR_EXEC_MAGIC);
     cr_assert_str_eq(compiler.header.prog_name, "toto");
     cr_assert_str_eq(compiler.header.comment, "tata");
-    cr_assert_eq(compiler.cursor, 29);
+    cr_assert_eq(compiler.cursor, 30);
     cr_assert_str_eq(compiler.name_cor, "test_init.cor");
-    cr_assert_str_eq(compiler.full_file_str, ".name \"toto\"\n.comment \"tata\"\n");
-    cr_assert_eq(compiler.len_file, 29);
+    cr_assert_str_eq(compiler.full_file_str, ".name \"toto\"\n.comment \"tata\"\n\nlive %2\n");
+    cr_assert_eq(compiler.len_file, 38);
 }
 
 Test(init_compil_, null_args){

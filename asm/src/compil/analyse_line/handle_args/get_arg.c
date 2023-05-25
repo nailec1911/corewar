@@ -31,7 +31,7 @@ static int add_direct(instruction_t *line, char *param)
         return SUCCESS;
     }
     for (int i = 0; param[i] != '\0'; i += 1) {
-        if (param[i] < '0' || '9' < param[i])
+        if ((param[i] < '0' || '9' < param[i]) && !(i == 0 && param[i] == '-'))
             return ERROR;
     }
     line->args[line->nb_args - 1].value = easy_get_nb(param);
@@ -48,7 +48,7 @@ static int add_indirect(instruction_t *line, char *param)
         return SUCCESS;
     }
     for (int i = 0; param[i] != '\0'; i += 1) {
-        if (param[i] < '0' || '9' < param[i])
+        if ((param[i] < '0' || '9' < param[i]) && !(i == 0 && param[i] == '-'))
             return ERROR;
     }
     line->args[line->nb_args - 1].value = easy_get_nb(param);

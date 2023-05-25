@@ -47,7 +47,9 @@ OBJ	=	$(addprefix $(SOURCE_DIR), $(SRC:.c=.o)) $(SRC_MAIN:.c=.o)
 TO_TEST	=	test_swap_endian.c	\
 			test_utils.c	\
 			test_init.c	\
-			test_skip_header.c
+			test_compil.c	\
+			test_skip_header.c	\
+			test_functional.c
 
 OBJ_TEST = $(addprefix $(SOURCE_DIR), $(SRC:.c=.o)) $(TO_TEST:.c=.o)
 

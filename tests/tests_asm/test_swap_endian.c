@@ -16,6 +16,13 @@ Test(swap_endian, full_nb){
     cr_assert_eq(res, 0xddccbbaa);
 }
 
+Test(swap_endian, full_nb_1b){
+    int nb = 0xaabbccdd;
+    int res = swap_endian(nb, 1);
+
+    cr_assert_eq(res, 0xaabbccdd);
+}
+
 Test(swap_endian, full_nb_2_byte){
     int nb = 0xaabb;
     int res = swap_endian(nb, 2);
