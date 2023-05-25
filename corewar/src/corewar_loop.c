@@ -47,19 +47,13 @@ static void execute_programs(corewar_t *cw, int cycles)
 
 bool vm_condition(corewar_t *corewar)
 {
-    int idx = 0;
     if (corewar->current_cycle == corewar->nb_cycles_to_dump) {
         memory_dump(corewar->memory);
+        display_win(corewar, corewar->last_prog_idx_win);
         return false;
     }
     if (corewar->nb_prog <= 1) {
-        idx = get_last_id_alive(corewar);
-        write(STDOUT_FILENO, "The player ", 11);
-        my_put_nbr(corewar->program[idx].prog_id);
-        write(STDOUT_FILENO, "(", 1);
-        write(STDOUT_FILENO, corewar->program[idx].header->prog_name,
-        my_strlen(corewar->program[idx].header->prog_name));
-        write(STDOUT_FILENO, ")has won.\n", 10);
+        display_win(corewar, get_last_id_alive(corewar));
         return false;
     }
     return true;

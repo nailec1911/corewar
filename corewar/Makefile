@@ -46,6 +46,7 @@ SRC	=	corewar.c	\
 		get_prog_name.c 					\
 		get_prog_name_by_id.c 				\
 		get_last_id_alive.c 				\
+		display_win.c 						\
 		instructions/live_instruction.c 	\
 		instructions/ld_instruction.c 	\
 		instructions/st_instruction.c 	\

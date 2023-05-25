@@ -93,6 +93,7 @@
         memory_pool_t champion_pool[MEM_SIZE];
 
         int current_cycle;
+        int last_prog_idx_win;
 
     } corewar_t;
 
@@ -136,6 +137,7 @@
 
     int get_nb_prog_placement(int array[], int len);
     bool is_valid_place(uint8_t memory[MEM_SIZE], prog_t *prog);
+    void display_win(corewar_t *corewar, int prog_id);
 
     int corewar_loop(corewar_t *corewar);
     int fetch(prog_t *prog, uint8_t memory[MEM_SIZE]);

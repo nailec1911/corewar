@@ -19,7 +19,6 @@ int corewar(char *argv[])
 {
     corewar_t corewar = {0};
     corewar.nb_cycles_to_dump = -1;
-
     if (parsing_corewar(argv, &corewar) == ERROR)
         return ERROR;
     for (int i = 0; i < corewar.ind_prog; ++i) {
