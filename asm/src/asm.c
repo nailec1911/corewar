@@ -36,6 +36,8 @@ int convert_asm(const char *path)
 {
     asm_t compiler = {0};
 
+    if (path[0] == '-' && path[1] == 'h' && path[2] == '\0')
+        return function_h();
     if (init_compil(&compiler, path) != SUCCESS)
         return ERROR;
     if (skip_header(&compiler) == ERROR

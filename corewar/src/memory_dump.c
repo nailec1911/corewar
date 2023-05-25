@@ -17,7 +17,7 @@
 
 static void write_byte(uint8_t byte)
 {
-    char conv[16] = "0123456789ABCDEF";
+    char conv[17] = "0123456789ABCDEF";
 
     write(1, &conv[(byte >> 4) & 0x0f], 1);
     write(1, &conv[byte & 0x0f], 1);
@@ -25,7 +25,7 @@ static void write_byte(uint8_t byte)
 
 static void write_nb_line(unsigned int i)
 {
-    char conv[16] = "0123456789ABCDEF";
+    char conv[17] = "0123456789ABCDEF";
     int pad = 4;
 
     if ((i & 0xf000) != 0) {

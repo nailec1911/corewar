@@ -139,7 +139,7 @@ Test(split_str_, easy_split){
     char *to_fill[5] = {0};
     char str[30] = "1   23 456";
     int nb = 3;
-    char sep[2] = " \0";
+    char sep[2] = " ";
 
     cr_assert_eq(split_str(to_fill, str, sep, nb), SUCCESS);
     cr_assert_str_eq(to_fill[0], "1");
@@ -151,7 +151,7 @@ Test(split_str_, multiple_sep){
     char *to_fill[5] = {0};
     char str[30] = "1 \t 23 \t456\t";
     int nb = 3;
-    char sep[3] = "\t \0";
+    char sep[3] = "\t ";
 
     cr_assert_eq(split_str(to_fill, str, sep, nb), SUCCESS);
     cr_assert_str_eq(to_fill[0], "1");
@@ -163,7 +163,7 @@ Test(split_str_, too_much_word){
     char *to_fill[5] = {0};
     char str[30] = "1 \t 23 \t456\t78";
     int nb = 3;
-    char sep[3] = "\t \0";
+    char sep[3] = "\t ";
 
     cr_assert_eq(split_str(to_fill, str, sep, nb), ERROR);
 }
