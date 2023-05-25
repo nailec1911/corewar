@@ -42,6 +42,8 @@ int split_str(char **to_fill, char *str, char *sep, int nb_max)
         return ERROR;
     while (str[0] != '\0') {
         str = skip_space(str, sep);
+        if (str[0] == '\0')
+            return SUCCESS;
         to_fill[nb] = str;
         str = skip_content(str, sep);
         if (str[0] != '\0') {
