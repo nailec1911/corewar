@@ -9,7 +9,7 @@ done;
 cd ../my_asm;
 
 for name in $names; do
-    ../../asm/asm "../${name}.s";
+    ../../../../asm/asm "../${name}.s";
 done;
 
 cd ..;

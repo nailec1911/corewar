@@ -29,5 +29,6 @@ char *get_name_cor(const char *name)
         new[ind] = name[ind + start_name];
     for (int i = 0; i < LEN_EXTENSION; i += 1)
         new[i + ind] = EXTENSION_COMP[i];
+    new[ind + LEN_EXTENSION] = '\0';
     return new;
 }
