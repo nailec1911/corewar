@@ -14,8 +14,6 @@ static void remove_comment(char *line)
 {
     int i = 0;
 
-    if (!line)
-        return;
     for (; line[i] != '\0' && line[i] != COMMENT_CHAR; i += 1);
     for (; line[i] != '\0'; i += 1)
         line[i] = '\0';

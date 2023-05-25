@@ -21,8 +21,6 @@ static int replace_label_value(label_t **labels, args_t *arg, int pc)
 
 static int replace_in_line(label_t **labels, instruction_t *line, int *pc)
 {
-    if (!line || !pc)
-        return ERROR;
     if (!line->op_type.mnemonique)
         return SUCCESS;
     for (int i = 0; i < line->nb_args; i += 1) {

@@ -23,8 +23,6 @@ int declare_label(asm_t *compiler, char *name)
     if (!new)
         return ERROR;
     new->name = name;
-    if (!new->name)
-        return ERROR;
     new->index_decla = compiler->header.prog_size;
     compiler->labels =
     (label_t **)add_elem_to_array((char **)compiler->labels, (char *)new);

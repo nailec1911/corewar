@@ -24,10 +24,8 @@ static bool is_correct_label(char *name)
     return true;
 }
 
-static int set_info_cmd(asm_t *compiler, instruction_t *line, char **splited)
+static int set_info_cmd(instruction_t *line, char **splited)
 {
-    if (!compiler || !line)
-        return ERROR;
     if (!splited || !splited[0])
         return SUCCESS;
     line->op_type = search_cmd(splited[0]);
@@ -53,7 +51,7 @@ int analyse_line(asm_t *compiler, instruction_t *line)
     }
     if ((splited + label)[0] == NULL)
         return SUCCESS;
-    if (set_info_cmd(compiler, line, splited + label) == ERROR)
+    if (set_info_cmd(line, splited + label) == ERROR)
         return ERROR;
     if (handle_args(compiler, line, splited + label + 1) == ERROR)
         return ERROR;

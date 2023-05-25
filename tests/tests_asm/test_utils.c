@@ -16,6 +16,7 @@ char **add_elem_to_array(char **arr, char *to_add);
 int easy_get_nb(char const * str);
 bool is_in(char c, char *str);
 int my_strcmp(char *src, char *dest);
+int my_strlen(char const *const str);
 
 
 Test(peek_str, peek_first){
@@ -240,4 +241,11 @@ Test(strcmp_, all_cases)
     cr_assert_eq(my_strcmp("asd", "aaa"), -1);
     cr_assert_eq(my_strcmp("asd", "asdf"), -1);
     cr_assert_eq(my_strcmp("asdfd", "asdf"), -1);
+}
+
+Test(strlen_, all_cases)
+{
+    cr_assert_eq(my_strlen("sss"), 3);
+    cr_assert_eq(my_strlen(""), 0);
+    cr_assert_eq(my_strlen(NULL), 0);
 }
